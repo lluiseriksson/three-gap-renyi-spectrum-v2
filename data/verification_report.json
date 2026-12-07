@@ -3,10 +3,10 @@
     "bad_calls": 0,
     "bad_imports": 0,
     "floats": 0,
-    "nodes": 12134,
+    "nodes": 13910,
     "true_divs": 0
   },
-  "canonical_sha256": "3a22abcc52eefe9dc0835fdc5d1fa60702cf4448bc634301f861421b758c87dc",
+  "canonical_sha256": "e5daf15094d6e4de33783e7a943eaee130fe9cb17b96cfe6fec06fcef054647e",
   "modules": {
     "M1_classical_grid": {
       "line225_checks": 18,
@@ -42,21 +42,25 @@
       "q_star_bracket": "(12.569529, 12.569530)"
     },
     "M5_all_q_limsup": {
-      "monotone_steps_1_20_to_14": 174,
+      "monotone_steps_1_20_to_14": 175,
       "s2_i1_vs_i0_intervals": 32,
       "tail_14_margins": {
         "21": "[0.0015534, 0.0015535]",
         "3a_i1": "[0.0848768, 0.0848769]",
         "3b": "[0.0052448, 0.0052449]"
-      }
+      },
+      "xq_interior_endpoint_checks": 636
     },
     "M6_third_level_and_metallic": {
       "homoclinic_E0_S0": "[0.0131562, 0.0131563]",
       "homoclinic_E1_S0": "[0.0132873, 0.0132874]",
       "homoclinic_E1_S3": "[0.0138103, 0.0138104]",
+      "homoclinic_V": "[0.0269600, 0.0269601]",
+      "homoclinic_junction_and_tail_certified": true,
       "markov_2211_E0_min": "[0.0129303, 0.0129304]",
       "markov_2211_E1_min": "[0.0131398, 0.0131399]",
       "markov_2211_Im_hi": "[1.4866068, 1.4866069]",
+      "markov_2211_V_min": "[0.0268260, 0.0268261]",
       "metallic_count": 10
     },
     "M7_direct_orbit_enumeration": {
@@ -65,7 +69,7 @@
     "M8_kl_variance_bridge": {
       "exact_bridge_checks": 60
     },
-    "total_assertions": 2934
+    "total_assertions": 3634
   },
   "paper_id": "ARR-2026-4X7V0HX1P584ERK0",
   "version": "v2"

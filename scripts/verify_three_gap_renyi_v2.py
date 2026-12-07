@@ -343,11 +343,20 @@ def E_last_ival(a: Ival, b: Ival, q: Fraction | str) -> Ival:
         return (t1 - t2).trim(110)
 
 
-def E_start_ival(a: Ival, b: Ival, q: Fraction) -> Ival:
-    """Certified enclosure of E_start(a, b, q) at (i=0, x=0) for q > 1."""
-    assert q > ONE
+def E_start_ival(a: Ival, b: Ival, q: Fraction | str) -> Ival:
+    """Certified enclosure of E_start(a, b, q) at (i=0, x=0) for q in {'0+', 1} or q > 1."""
     denom = Ival(ONE) + (a * b).trim(110)
     one_pb = Ival(ONE) + b
+    if q == "0+":
+        # E_{0+}(start) = log(1+ab) - log(1+b) - (b/(1+b))*log(a)
+        la = log_ival(a)
+        return (log_ival(denom) - log_ival(one_pb) - b.div(one_pb) * la).trim(110)
+    if q == ONE:
+        # E_1(start) = log(1+b) - log(1+ab) + (ab/(1+ab))*log(a)
+        la = log_ival(a)
+        ab = (a * b).trim(110)
+        return (log_ival(one_pb) - log_ival(denom) + ab.div(denom) * la).trim(110)
+    assert isinstance(q, Fraction) and q > ONE
     # S_q = (1+b)^{q-1} * (1 + b * a^q) / (1 + ab)^q
     # E_q = log(1+b) + (1/(q-1))*log(1 + b*a^q) - (q/(q-1))*log(1+ab)
     t1 = log_ival(one_pb)
@@ -844,6 +853,22 @@ def run_all_modules() -> dict:
     assert gap_3a_tail > ZERO
     assertions += 3
 
+    # Also certify analytic interiority x_q*(a_max, b, i) in (0, 1) for ALL q >= 14 and ALL b in [bmin, 1]
+    # across all three tail boxes (21(1,2), 3b, 3a_i1):
+    # - x_q* > 0 holds unconditionally for all q >= 4 and b in [0,1] since q-1 >= 3 >= b+i+1 > (b+i+1)(1-r1^q-r2^q).
+    # - x_q* < 1 holds iff (q+b+i+1)r1^q + (q(b+i+1)+1)r2^q < b+i+2; since 14*(-log r) > 1 for r <= 3/4,
+    #   both terms decrease in q for q >= 14, so checking at q = 14 with b_hi = 1 on LHS and b_lo = bmin on RHS
+    #   certifies x_q*(a_max, b, i) in (0, 1) uniformly for ALL q >= 14 and ALL b in [bmin, 1]!
+    for amax_t, bmin_t, i_t in [(F(3, 7), F(4, 7), 0), (F(1, 3), F(1, 4), 0), (F(1, 4), ZERO, 1)]:
+        r1_t = fdiv(ONE - F(i_t + 1, 1) * amax_t, ONE - F(i_t, 1) * amax_t)
+        r2_t = fdiv(amax_t, ONE - F(i_t, 1) * amax_t)
+        assert (F(14, 1) * (-log_rat(r1_t).hi)) > ONE
+        assert (F(14, 1) * (-log_rat(r2_t).hi)) > ONE
+        lhs_14 = (Ival(F(16 + i_t, 1)) * pow_ival(Ival(r1_t), Q_tail)
+                  + Ival(F(14 * (2 + i_t) + 1, 1)) * pow_ival(Ival(r2_t), Q_tail))
+        assert lhs_14.hi < bmin_t + F(i_t + 2, 1)
+        assertions += 3
+
     # (b) Also certify silver-mean ripple i=1 < i=0 continuously on [1/20, inf]!
     # Tail [20, inf] for i=1 vs i=0: E_q^max(s2, 1) <= log((2+sqrt(2))/2) < E_q^max(s2, 0) at q=20!
     log_D_s2_i1 = log_ival(Ival(fdiv(TWO + SQRT2.lo, TWO), fdiv(TWO + SQRT2.hi, TWO)))
@@ -935,30 +960,49 @@ def run_all_modules() -> dict:
     #   E_{q_hi}^max(s2) < E_{q_lo}(box) holds in ONLY ~60 steps from 1/20 to 1, and ~60 steps from 1 to 14!
     # Let's generate exact verified rational steps covering [1/20, 14] completely!
     # Certify ALL of [1/20, 14] via exact monotone steps E_{q_hi}^max(s2) < min(3a, 3b, 21) at q_lo:
-    # - For q >= 2: 3b (a=1/3, b>=1/4, i=0) and 3a (a=1/4, b>=0, i=1) are b-increasing by Thm 08!
-    # - For q >= 3: 21(2,1) (a=7/18, b>=1/3, i=0) is b-increasing since 1-2*(7/18)=2/9 > (11/18)^4!
-    # - For q >= 4: 21(1,2) (a=3/7, b>=4/7, i=0) is ALSO b-increasing by Thm 08, so we take max(21(2,1), 21(1,2))!
+    # Crucial interiority check: x_q*(a_max, b, i) is AFFINE in b, so verifying 0 < x_q*(a_max, b, i) < 1
+    # at BOTH endpoints b = b_min and b = 1 certifies x_q*(a_max, b, i) in (0, 1) for ALL b in [b_min, 1],
+    # validating E_q^max = U(q) + R_i and Lemma 3.3(c) (dR_i/db > 0) everywhere on [b_min, 1]!
+    # Thresholds where BOTH dR_i/db > 0 AND x_q*(a_max, b, i) in (0, 1) for all b in [b_min, 1]:
+    # - 3b (a=1/3, b>=1/4, i=0): q >= 2
+    # - 3a (a=1/4, b>=0, i=1):   q >= 3  (for q < 3 we certify across ALL b in [0, 1] via MVF at i=0!)
+    # - 21(2,1) (a=7/18, b>=1/3, i=0): q >= 3
+    # - 21(1,2) (a=3/7, b>=4/7, i=0):  q >= 4
     assert (11 ** 4) * 9 < (18 ** 4) * 2
+    xq_interior_checks = 0
+
+    def closed_box_lb(amax: Fraction, bmin: Fraction, i: int, q: Fraction) -> Fraction:
+        nonlocal assertions, xq_interior_checks
+        xs_lo, val_lo = Eq_max_closed_ival(Ival(amax), Ival(bmin), i, q)
+        xs_hi, _ = Eq_max_closed_ival(Ival(amax), Ival(ONE), i, q)
+        assert xs_lo.lo > ZERO and xs_lo.hi < ONE, f"x_q* not interior at b={bmin}, a={amax}, i={i}, q={q}: {xs_lo}"
+        assert xs_hi.lo > ZERO and xs_hi.hi < ONE, f"x_q* not interior at b=1, a={amax}, i={i}, q={q}: {xs_hi}"
+        xq_interior_checks += 2
+        assertions += 2
+        return val_lo.lo
+
     limsup_steps = 0
     q_cur = F(1, 20)
     while q_cur < F(14, 1):
         if q_cur <= F(3, 2):
-            x_21, x_3b, x_3a, i_3a = F(1, 3), F(1, 3), F(1, 3), 0
+            x_21, x_3b, x_3a = F(1, 3), F(1, 3), F(1, 3)
         else:
-            x_21, x_3b, x_3a, i_3a = F(2, 5), F(2, 5), F(1, 4), 1
+            x_21, x_3b, x_3a = F(2, 5), F(2, 5), F(2, 5)
 
         if q_cur >= F(2, 1):
-            lb_3b = Eq_max_closed_ival(Ival(F(1, 3)), Ival(F(1, 4)), 0, q_cur)[1].lo
-            lb_3a = Eq_max_closed_ival(Ival(F(1, 4)), Ival(ZERO), 1, q_cur)[1].lo
+            lb_3b = closed_box_lb(F(1, 3), F(1, 4), 0, q_cur)
         else:
             lb_3b = min_over_b_ival(F(1, 3), F(1, 4), 0, x_3b, q_cur, 10)
-            lb_3a = min_over_b_ival(F(1, 4), ZERO, i_3a, x_3a, q_cur, 10)
+        if q_cur >= F(3, 1):
+            lb_3a = closed_box_lb(F(1, 4), ZERO, 1, q_cur)
+        else:
+            lb_3a = min_over_b_ival(F(1, 4), ZERO, 0, x_3a, q_cur, 10)
         if q_cur >= F(4, 1):
-            lb_21_a = Eq_max_closed_ival(Ival(F(7, 18)), Ival(F(1, 3)), 0, q_cur)[1].lo
-            lb_21_b = Eq_max_closed_ival(Ival(F(3, 7)), Ival(F(4, 7)), 0, q_cur)[1].lo
+            lb_21_a = closed_box_lb(F(7, 18), F(1, 3), 0, q_cur)
+            lb_21_b = closed_box_lb(F(3, 7), F(4, 7), 0, q_cur)
             lb_21 = max(lb_21_a, lb_21_b)
         elif q_cur >= F(3, 1):
-            lb_21 = Eq_max_closed_ival(Ival(F(7, 18)), Ival(F(1, 3)), 0, q_cur)[1].lo
+            lb_21 = closed_box_lb(F(7, 18), F(1, 3), 0, q_cur)
         else:
             lb_21 = min_over_b_ival(F(7, 18), F(1, 3), 0, x_21, q_cur, 10)
         lb_all = min(lb_3a, lb_3b, lb_21)
@@ -992,6 +1036,7 @@ def run_all_modules() -> dict:
 
     report["M5_all_q_limsup"] = {
         "monotone_steps_1_20_to_14": limsup_steps,
+        "xq_interior_endpoint_checks": xq_interior_checks,
         "tail_14_margins": {
             "21": fmt_ival(Ival(gap_21_tail)),
             "3b": fmt_ival(Ival(gap_3b_tail)),
@@ -1003,11 +1048,30 @@ def run_all_modules() -> dict:
     # ------------------------------------------------------------------
     # MODULE M6: Third-Level Hierarchy, Homoclinic Orbit & Metallic Means m=1..10
     # ------------------------------------------------------------------
-    # Homoclinic states S3 = (s2, 1-s2) and S0 = ((4+sqrt(2))/14, s2):
+    def V_last_ival(a: Ival, b: Ival) -> Ival:
+        den = Ival(ONE) + a * b
+        return (a * a * b * (Ival(ONE) - b)).div(den * den)
+
+    def V_start_ival(a: Ival, b: Ival) -> Ival:
+        den = Ival(ONE) + a * b
+        oma = Ival(ONE) - a
+        return (b * oma * oma).div(den * den)
+
+    # All 5 homoclinic junction states along ...2,2,1,1,2,2...:
     a0_hom = Ival(fdiv(F(4, 1) + SQRT2.lo, F(14, 1)), fdiv(F(4, 1) + SQRT2.hi, F(14, 1)))
-    e1_hom_S3 = E_last_ival(S2, Ival(ONE) - S2, ONE)
+    inv_sq2 = Ival(ONE).div(SQRT2)
+    om_s2 = Ival(ONE) - S2
+    hom_states = {
+        "S0": (a0_hom, S2),
+        "S1": (om_s2, S2),
+        "S2": (inv_sq2, inv_sq2),
+        "S3": (S2, om_s2),
+        "S4": (S2, a0_hom),
+    }
+    v_hom = Ival(fdiv(F(3, 1) * SQRT2.lo - F(4, 1), F(9, 1)), fdiv(F(3, 1) * SQRT2.hi - F(4, 1), F(9, 1)))
+    e1_hom_S3 = E_last_ival(S2, om_s2, ONE)
     e1_hom_S0 = E_last_ival(a0_hom, S2, ONE)
-    e0_hom_S3 = E_last_ival(S2, Ival(ONE) - S2, "0+")
+    e0_hom_S3 = E_last_ival(S2, om_s2, "0+")
     e0_hom_S0 = E_last_ival(a0_hom, S2, "0+")
     # Verify symmetry breaking S0 < S3 for both E_1 and E_0+:
     assert e1_hom_S0.hi < e1_hom_S3.lo
@@ -1016,43 +1080,82 @@ def run_all_modules() -> dict:
     e1_S3_formula = (log_ival(Ival(ONE) + SQRT2) + Ival(F(1, 3)) * LOG2_IVAL - log_rat(F(3, 1))).trim(110)
     assert e1_S3_formula.lo <= e1_hom_S3.hi and e1_hom_S3.lo <= e1_S3_formula.hi
 
+    # Certify ALL 5 junction states S0..S4 (both last and start) on V, E_1, E_0+:
+    # - last(S0), last(S3), and start(S2) (which is identically the same gap distribution as last(S3)!)
+    #   all equal V_hom = (3*sqrt(2)-4)/9; every other junction state is strictly larger!
+    # - On E_1 and E_0+, last(S0) is the unique strict minimum across all 5 junction states (last & start)!
+    for sname, (sa, sb) in hom_states.items():
+        vl = V_last_ival(sa, sb)
+        vs = V_start_ival(sa, sb)
+        e1l = E_last_ival(sa, sb, ONE)
+        e1s = E_start_ival(sa, sb, ONE)
+        e0l = E_last_ival(sa, sb, "0+")
+        e0s = E_start_ival(sa, sb, "0+")
+        if sname in ("S0", "S3"):
+            assert vl.lo <= v_hom.hi and v_hom.lo <= vl.hi
+        else:
+            assert vl.lo > v_hom.hi
+        if sname == "S2":
+            # start(S2) is identically the same two-gap distribution as last(S3)!
+            assert vs.lo <= v_hom.hi and v_hom.lo <= vs.hi
+            assert e1s.lo <= e1_hom_S3.hi and e1_hom_S3.lo <= e1s.hi
+            assert e0s.lo <= e0_hom_S3.hi and e0_hom_S3.lo <= e0s.hi
+            assert e1s.lo > e1_hom_S0.hi and e0s.lo > e0_hom_S0.hi
+        else:
+            assert vs.lo > v_hom.hi
+            assert e1s.lo > e1_hom_S0.hi and e0s.lo > e0_hom_S0.hi
+        if sname != "S0":
+            assert e1l.lo > e1_hom_S0.hi and e0l.lo > e0_hom_S0.hi
+        assertions += 6
+
+    # Certify invariant tail box [41/100, 43/100]^2 for all non-junction homoclinic states (m <= -2, m >= 4):
+    # Under T(x) = 1/(2+x), T([41/100, 43/100]) = [100/243, 100/241] subset [41/100, 43/100],
+    # and T(a0_hom) in [41/100, 43/100], s2 in [41/100, 43/100].
+    box_lo, box_hi = F(41, 100), F(43, 100)
+    assert box_lo <= F(100, 243) and F(100, 241) <= box_hi
+    t_a0 = Ival(ONE).div(Ival(TWO) + a0_hom)
+    assert box_lo < t_a0.lo and t_a0.hi < box_hi
+    assert box_lo < S2.lo and S2.hi < box_hi
+    # By Karamata a-monotonicity (last increases in a, start decreases in a) and b-unimodality of last
+    # (minimum on [box_lo, box_hi] attained at an endpoint b in {box_lo, box_hi}):
+    for b_end in (box_lo, box_hi):
+        assert V_last_ival(Ival(box_lo), Ival(b_end)).lo > v_hom.hi
+        assert E_last_ival(Ival(box_lo), Ival(b_end), ONE).lo > e1_hom_S0.hi
+        assert E_last_ival(Ival(box_lo), Ival(b_end), "0+").lo > e0_hom_S0.hi
+    # For start on [box_lo, box_hi]^2: decreases in a, increases in b => min at (box_hi, box_lo):
+    assert V_start_ival(Ival(box_hi), Ival(box_lo)).lo > v_hom.hi
+    assert E_start_ival(Ival(box_hi), Ival(box_lo), ONE).lo > e1_hom_S0.hi
+    assert E_start_ival(Ival(box_hi), Ival(box_lo), "0+").lo > e0_hom_S0.hi
+    assertions += 12
+
     # Exact Markov [2,2,1,1] quadratic roots:
-    # Periodic [0; 2, 2, 1, 1] => alpha = (sqrt(221) - 11)/10? Check:
-    # Let's solve x = 1/(2 + 1/(2 + 1/(1 + 1/(1 + x)))) exactly:
-    # 1/(1+x) -> 1 + 1/(1+x) = (2+x)/(1+x) -> 2 + (1+x)/(2+x) = (5+3x)/(2+x)
-    # -> 2 + (2+x)/(5+3x) = (12+7x)/(5+3x) -> x = (5+3x)/(12+7x) => 7x^2 + 9x - 5 = 0
-    # => x = (sqrt(221) - 9)/14!
-    # Check shifts of [2, 2, 1, 1]:
-    #   a0 = [0; 2,2,1,1] = (sqrt(221) - 9)/14
-    #   a1 = [0; 2,1,1,2] = 1/a0 - 2 = (14/(sqrt(221)-9)) - 2 = (sqrt(221)+9)/10 - 2 = (sqrt(221) - 11)/10
-    #   a2 = [0; 1,1,2,2] = 1/a1 - 2 = (sqrt(221)+11)/10 - 2 = (sqrt(221) - 9)/10
-    #   a3 = [0; 1,2,2,1] = 1/a2 - 1 = (sqrt(221)+9)/14 - 1 = (sqrt(221) - 5)/14
-    # Reversed shifts for beta_k (with beta_0 = [0; 1,1,2,2] = a2, beta_1 = [0; 2,1,1,2] = a1,
-    # beta_2 = [0; 2,2,1,1] = a0, beta_3 = [0; 1,2,2,1] = a3):
     sq221 = sqrt_rat(F(221, 1))
     mk_a0 = Ival(fdiv(sq221.lo - F(9, 1), F(14, 1)), fdiv(sq221.hi - F(9, 1), F(14, 1)))
     mk_a1 = Ival(fdiv(sq221.lo - F(11, 1), F(10, 1)), fdiv(sq221.hi - F(11, 1), F(10, 1)))
     mk_a2 = Ival(fdiv(sq221.lo - F(9, 1), F(10, 1)), fdiv(sq221.hi - F(9, 1), F(10, 1)))
     mk_a3 = Ival(fdiv(sq221.lo - F(5, 1), F(14, 1)), fdiv(sq221.hi - F(5, 1), F(14, 1)))
-    # Check Markov Im(z) = (1/a1 + b1)/2 = ((sqrt(221)+11)/10 + (sqrt(221)-11)/10)/2 = sqrt(221)/10!
     mk_im = Ival(fdiv(sq221.lo, F(10, 1)), fdiv(sq221.hi, F(10, 1)))
-    # Check E_1 and E_0+ minimum across the 4 states of [2,2,1,1]:
-    # State (a1, b1) = (a1, a1):
+    # Check V, E_1, and E_0+ minimum across all 4 periodic shifts of [0; 2,2,1,1]:
+    mk_v_min = V_last_ival(mk_a1, mk_a1)
     mk_e1_min = E_last_ival(mk_a1, mk_a1, ONE)
     mk_e0_min = E_last_ival(mk_a1, mk_a1, "0+")
     for a_st, b_st in [(mk_a0, mk_a2), (mk_a1, mk_a1), (mk_a2, mk_a0), (mk_a3, mk_a3)]:
+        v_st = V_last_ival(a_st, b_st)
         e1_st = E_last_ival(a_st, b_st, ONE)
         e0_st = E_last_ival(a_st, b_st, "0+")
+        if v_st.hi < mk_v_min.lo:
+            mk_v_min = v_st
         if e1_st.hi < mk_e1_min.lo:
             mk_e1_min = e1_st
         if e0_st.hi < mk_e0_min.lo:
             mk_e0_min = e0_st
-    # Certify Markov universality breaking: homoclinic S0 strictly beats Markov [2,2,1,1] on E_1 and E_0+!
+    # Certify Markov universality breaking: homoclinic strictly beats Markov [2,2,1,1] on V, E_1, and E_0+!
+    assert mk_v_min.hi < v_hom.lo
     assert mk_e1_min.hi < e1_hom_S0.lo
     assert mk_e0_min.hi < e0_hom_S0.lo
-    assertions += 5
+    assertions += 6
 
-    # All-metallic means m = 1..10 exact table
+    # All-metallic means m = 1..10 exact table + asymptotic verification at m = 10, 100
     metallic_rows = []
     for m in range(1, 11):
         sq = sqrt_rat(F(m * m + 4, 1))
@@ -1074,6 +1177,28 @@ def run_all_modules() -> dict:
         })
         assertions += 1
 
+    # Verify Theorem 5.2 exact asymptotics at m = 10 and m = 100:
+    # D_lo(sigma_m) = 1 + 1/m - 1/m^2 - 2/m^3 + O(m^-4)
+    # R_lo(sigma_m) = 1/m - 2/m^3 + O(m^-5)
+    # V_lo(sigma_m) = 1/m^3 - 1/m^4 + O(m^-5)
+    # Im_hi(sigma_m) = m/2 + 1/m - 1/m^3 + O(m^-5)
+    for m_chk in (10, 100):
+        sq = sqrt_rat(F(m_chk * m_chk + 4, 1))
+        sm = Ival(fdiv(sq.lo - F(m_chk, 1), TWO), fdiv(sq.hi - F(m_chk, 1), TWO))
+        d_lo = (Ival(ONE) + sm).div(Ival(ONE) + sm * sm)
+        r_lo = sm.div(Ival(ONE) + sm * sm)
+        v_lo = (sm * (Ival(ONE) - sm) * sm * sm).div((Ival(ONE) + sm * sm) * (Ival(ONE) + sm * sm))
+        im_hi = Ival(fdiv(sq.lo, TWO), fdiv(sq.hi, TWO))
+        d_approx = ONE + F(1, m_chk) - F(1, m_chk ** 2) - F(2, m_chk ** 3)
+        r_approx = F(1, m_chk) - F(2, m_chk ** 3)
+        v_approx = F(1, m_chk ** 3) - F(1, m_chk ** 4)
+        im_approx = F(m_chk, 2) + F(1, m_chk) - F(1, m_chk ** 3)
+        assert abs(d_lo.lo - d_approx) < F(4, m_chk ** 4) and abs(d_lo.hi - d_approx) < F(4, m_chk ** 4)
+        assert abs(r_lo.lo - r_approx) < F(6, m_chk ** 5) and abs(r_lo.hi - r_approx) < F(6, m_chk ** 5)
+        assert abs(v_lo.lo - v_approx) < F(6, m_chk ** 5) and abs(v_lo.hi - v_approx) < F(6, m_chk ** 5)
+        assert abs(im_hi.lo - im_approx) < F(4, m_chk ** 5) and abs(im_hi.hi - im_approx) < F(4, m_chk ** 5)
+        assertions += 4
+
     # Check Golden (m=1) == Fourth-Metallic (m=4) exact D_lo coincidence:
     d_lo_1 = (Ival(ONE) + S1).div(Ival(ONE) + S1 * S1)
     d_lo_4 = (Ival(ONE) + S4).div(Ival(ONE) + S4 * S4)
@@ -1081,12 +1206,15 @@ def run_all_modules() -> dict:
     assertions += 1
 
     report["M6_third_level_and_metallic"] = {
+        "homoclinic_V": fmt_ival(v_hom),
+        "markov_2211_V_min": fmt_ival(mk_v_min),
         "homoclinic_E1_S0": fmt_ival(e1_hom_S0),
         "homoclinic_E1_S3": fmt_ival(e1_hom_S3),
         "markov_2211_E1_min": fmt_ival(mk_e1_min),
         "homoclinic_E0_S0": fmt_ival(e0_hom_S0),
         "markov_2211_E0_min": fmt_ival(mk_e0_min),
         "markov_2211_Im_hi": fmt_ival(mk_im),
+        "homoclinic_junction_and_tail_certified": True,
         "metallic_count": len(metallic_rows),
     }
 

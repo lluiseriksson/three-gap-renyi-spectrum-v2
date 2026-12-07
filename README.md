@@ -19,7 +19,7 @@ Official public MIT companion repository for **AIRR record [`ARR-2026-4X7V0HX1P5
 
 ## Reproducibility
 ```bash
-# 1. Pure-Z/Q zero-float verifier (AST_AUDIT = (0, 0, 0, 0), 12,134 nodes, 2,934 assertions)
+# 1. Pure-Z/Q zero-float verifier (AST_AUDIT = (0, 0, 0, 0), 13,910 nodes, 3,634 assertions)
 python scripts/verify_three_gap_renyi_v2.py
 
 # 2. Adversarial pytest suite (6/6 passing)

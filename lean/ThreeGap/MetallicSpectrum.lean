@@ -103,7 +103,8 @@ theorem thm19_all_metallic_and_involution_symmetry (t s S : Int) :
     - Classical 10-cell silver-mean isolation gaps (D, R, V, Im(z)),
     - Markov third-level `sqrt(2) < 61/42 < sqrt(221)/10 < 3/2`,
     - Markov-breaking bronze `liminf D`: `70/61 < (13 + 5*sqrt 13)/26 < 6/5 < (1 + sqrt 2)/2`,
-    - Homoclinic `V_hom = (3*sqrt 2 - 4)/9` strictly beats Markov `[2,2,1,1]` (`V_lo < 0.02683 < V_hom < 108/3721`). -/
+    - Homoclinic variance bracket `1/48 < (3*sqrt 2 - 4)/9 < 108/3721 < (3*sqrt 2 - 4)/8`
+      (Markov `[0; 2,2,1,1]` `V_lo < V_hom` is certified in pure-Q Module M6). -/
 theorem thm20_master_isolation_and_third_level_hierarchy :
     -- D_lo: 70/61 < (13+5*sqrt 13)/26 < 6/5 < (1+sqrt 2)/2
     -- (a) 70/61 < (13+5*sqrt 13)/26  <=> (70*26 - 13*61)^2 < (5*61)^2 * 13

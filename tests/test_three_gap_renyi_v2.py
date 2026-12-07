@@ -79,7 +79,9 @@ def test_suite6_end_to_end_report_and_axioms_audit():
     assert data["version"] == "v2"
     assert data["ast_audit"]["floats"] == 0
     assert data["ast_audit"]["true_divs"] == 0
-    assert data["modules"]["total_assertions"] >= 1800
+    assert data["modules"]["total_assertions"] >= 2800
+    assert data["modules"]["M5_all_q_limsup"]["xq_interior_endpoint_checks"] >= 100
+    assert data["modules"]["M6_third_level_and_metallic"]["homoclinic_junction_and_tail_certified"] is True
     audit_path = ROOT.joinpath("data", "lean_axioms_audit.txt")
     assert audit_path.exists()
     txt = audit_path.read_text(encoding="utf-8")
