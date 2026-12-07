@@ -1,0 +1,575 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,top=2.05cm,bottom=2.05cm,left=2.45cm,right=2.45cm]{geometry}
+\setlength{\emergencystretch}{2em}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=teal!60!black,urlcolor=blue!55!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\sm}{\sigma_2}
+\newcommand{\gm}{\sigma_1}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+
+\title{\textbf{Universal All-$q$ R\'enyi-$q$ Silver-Mean Extremality, Golden--Silver Phase Transition, Third-Level Spectral Hierarchy, and Self-Contained Resolution of Three-Gap Dispersion Measures}}
+
+\author{Lluis Eriksson\\[3pt]
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 7, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For an irrational $\alpha \in \RR \setminus \QQ$ and $m \ge 1$, the fractional parts $\{0\alpha\}, \{1\alpha\}, \dots, \{m\alpha\}$ partition $[0,1)$ into $m+1$ gaps $p_1, \dots, p_{m+1} > 0$ of at most three distinct lengths.
+For every order $q \in (0,\infty) \setminus \{1\}$, define the R\'enyi-$q$ Three-Gap shortfall
+\[
+  E_q^{(m)}(\alpha) \;\coloneqq\; \log(m+1) - H_q(p) \;=\; \frac{1}{q-1}\log\!\left(\frac{1}{m+1}\sum_{r=1}^{m+1}\bigl((m+1)p_r\bigr)^q\right),
+\]
+continuously unifying the Burg reverse-KL shortfall $E_{0^+}(p) \coloneqq \lim_{q\to 0^+} E_q(p)/q = \KL(u \| p)$, Shannon entropy shortfall $E_1(p) = \KL(p \| u)$, variance $E_2(p) = \log(1+V(p))$, and Sarnak's discrepancy $E_\infty(p) = \log D(p)$.
+Ridley~\cite{Ridley2026} studied $D$, range $R$, $V$, $E_1$, and modular packing height $\im(z)$ for $\alpha \not\asymp \varphi = \frac{1+\sqrt{5}}{2}$, leaving both entropy cells blank as ``intractable,'' while version~1 of this record resolved those $10$ cells and treated $E_q$ only at $q \in \{1, 2, \infty\}$.
+
+In this substantially expanded version~2, we derive the Three-Gap and modular-geodesic framework from first principles and establish four structural theorems across the entire continuous spectrum $q \in (0^+, \infty]$ and higher spectral levels:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Closed-Form All-$q$ Unimodality, Universal $U(q)$ Cancellation, and Karamata Majorization (Theorem~\ref{thm:closed_karamata}):} On every Three-Gap ripple $(a,b,i,x)$, the $q$-th moment factors as $S_q(x) = (b+i+1+x)^{q-1}(A_q - B_q x)/(1+ab)^q$, proving strict unimodality in $x \in [0,1]$ for all $q \in (0^+,\infty)$ and giving a closed-form ripple maximum $E_q^{\max}(a,b,i) = U(q) + R_i(a,b,q)$ whose singular universal term $U(q) = -\log\frac{q}{q-1} - \frac{\log q}{q-1}$ cancels identically in differences. By Karamata majorization, every strictly convex Csisz\'ar $f$-divergence (hence every $E_q$) is strictly increasing in $a$ on the two-gap state $\mathrm{last}(a,b)$ and strictly decreasing in $a$ on ripples $i=0$ ($a<\frac{1}{2}$) and $i=1$ ($a<\frac{1}{3}$).
+  \item \textbf{Universal All-$q$ Silver-Mean Extremality and Unique Golden--Silver Phase Transition (Theorems~\ref{thm:allq_liminf} and~\ref{thm:allq_limsup}):} For \emph{every} $q \in (0,\infty]$ and the Burg limit $q \to 0^+$, both $\sup_{\alpha\not\asymp\varphi}\liminf E_q(\alpha) = E_q^{\min}(\sm)$ and $\inf_{\alpha\not\asymp\varphi}\limsup E_q(\alpha) = E_q^{\max}(\sm)$ are uniquely and strictly isolatedly attained by the silver mean $\sm = \sqrt{2}-1 = [0;\overline{2}]$. Moreover, the exact cumulant identities $\psi_{\gm}''(q) = \frac{(\log\varphi)^2}{4}\sech^2(\frac{q+1}{2}\log\varphi)$ and $\psi_{\sm}''(q) = \frac{(\log\sqrt{2})^2}{4}\sech^2(\frac{q-1}{2}\log\sqrt{2})$ prove a \emph{unique} critical exponent $q_* \in (12.569529, 12.569530)$: $\varphi$ beats $\sm$ for $q \in (0^+, q_*)$, whereas for \emph{all} $q \in (q_*, \infty]$, $\sm$ is the unique isolated \emph{global} maximizer of $\liminf E_q(\alpha)$ over all irrationals $\alpha \in \RR \setminus \QQ$.
+  \item \textbf{Third-Level Hierarchy, Markov Universality Breaking, and All-Metallic-Mean Family (Theorems~\ref{thm:third_level} and~\ref{thm:metallic}):} From the self-contained modular identity $\limsup\im(z) = \frac{1}{2}L(\alpha)$, we sharpen $\inf_{\alpha\not\asymp\varphi,\sm}\limsup\im(z)$ to the exact Markov third level $\frac{\sqrt{221}}{10}$ at $[0;\overline{2,2,1,1}]$. By contrast, Markov universality breaks for $\liminf$ in two distinct ways: the bronze mean $\sigma_3 = [0;\overline{3}]$ strictly beats all of Class~2.1 on $\liminf D$ ($\frac{13+5\sqrt{13}}{26} > \frac{70}{61}$), while the homoclinic limit $\lim_{k\to\infty}[0;\overline{2^k,1,1}]$ yields $R_{\mathrm{hom}} = \frac{1}{3}$, $D_{\mathrm{hom}} = \frac{2+\sqrt{2}}{3}$, and $V_{\mathrm{S3}} = V_{\mathrm{S0}} = \frac{3\sqrt{2}-4}{9} = \frac{8}{9}V_{\mathrm{lo}}(\sm)$, strictly beating $[0;\overline{2,2,1,1}]$ on $\liminf V$, $E_1$, and $E_{0^+}$. Across all metallic means $\sigma_m = [0;\overline{m}]$ ($m \ge 1$), the involution $(1+t)(1+s)=2$ forces the exact coincidence $\liminf D(\sigma_4) = \liminf D(\varphi) = \frac{5+3\sqrt{5}}{10}$.
+  \item \textbf{Formal \& Zero-Float Verification (Section~\ref{sec:verify}):} Verified by $20$ standalone zero-Mathlib Lean~4.36.0 theorems across $4$ modules (\texttt{0 sorryAx}, \texttt{0 Lean.ofReduceBool}, $5$ strictly zero-axiom kernel certificates), an AST-audited pure-$\ZZ/\QQ$ interval Python verifier covering the entire continuum $q \in (0^+,\infty]$ with $0$ floats and $0$ true-divisions, and $6/6$ adversarial \texttt{pytest} suites.
+\end{enumerate}
+\end{abstract}
+
+\noindent\textbf{Version Note (v2).} This second version supersedes v1 of \texttt{ARR-2026-4X7V0HX1P584ERK0} with six major mathematical, scholarly, and formal advances: (i)~extension of silver-mean extremality and strict spectral isolation from $q \in \{1,2,\infty\}$ to the \emph{entire continuous R\'enyi-$q$ spectrum} $q \in (0,\infty]$ plus the Burg limit $q \to 0^+$, via closed-form unimodality, universal $U(q)$ cancellation, Karamata majorization, and exact Green-kernel $\sech^2$ monotonicity; (ii)~proof of uniqueness and exact rational bracketing of the golden--silver R\'enyi phase transition $q_* \in (12.569529, 12.569530)$; (iii)~self-contained derivations of the Three-Gap parameterization, the variance quadratic, $\limsup\im(z) = \frac{1}{2}L(\alpha)$, and explicit $O(k_n^{-1})$ discretization Lipschitz constants, correcting v1's $N_0+2 \to N_0+3$ index slip in Lemma~\ref{lem:cf_tails} and clarifying that $\sup_{\alpha\not\asymp\varphi}\liminf\im(z)=1$ is non-isolated; (iv)~exact third-level Markov sharpening ($\frac{\sqrt{221}}{10}$), homoclinic Markov universality breaking ($V_{\mathrm{hom}} = \frac{8}{9}V_{\mathrm{lo}}(\sm)$), and the all-metallic-mean family $\sigma_m$ with the $\sigma_4 = \varphi$ discrepancy coincidence; (v)~modular 4-file standalone Lean~4.36.0 package separating Direct vs.\ Engine theorems transparently; and (vi)~full continuous-interval pure-$\ZZ/\QQ$ Python certification with direct finite-orbit Three-Gap cross-checks.
+
+\section{Introduction and Self-Contained Three-Gap Foundations}\label{sec:intro}
+
+Let $\alpha \in \RR \setminus \QQ$ have regular continued-fraction expansion $\alpha = [q_0; q_1, q_2, \dots]$ with partial quotients $q_n \in \ZZ_{\ge 1}$ ($n \ge 1$) and convergents $h_n/k_n$ defined recursively by
+\[
+  (h_{-1}, h_0) = (1, q_0), \quad (k_{-1}, k_0) = (0, 1), \qquad
+  h_{n+1} = q_{n+1} h_n + h_{n-1}, \quad k_{n+1} = q_{n+1} k_n + k_{n-1}.
+\]
+The Cassini determinant identity $h_n k_{n-1} - h_{n-1} k_n = (-1)^{n-1}$ (formalized directly in Lean~4 \texttt{thm01}) yields the alternating approximation errors
+\[
+  \varepsilon_n \;\coloneqq\; (-1)^{n-1}(k_{n-1}\alpha - h_{n-1}) \;>\; 0 \qquad (n \ge 1),
+\]
+which satisfy the recurrence $\varepsilon_{n-1} = q_n \varepsilon_n + \varepsilon_{n+1}$ and the unit-sum identity
+\begin{equation}\label{eq:unit_sum}
+  k_n \varepsilon_n + k_{n-1} \varepsilon_{n+1} \;=\; 1 \qquad (n \ge 1).
+\end{equation}
+Introducing the forward continued-fraction remainders $\alpha_n \coloneqq \varepsilon_{n+1}/\varepsilon_n = [0; q_{n+1}, q_{n+2}, \dots] \in (0,1)$ and backward quotients $\beta_n \coloneqq k_{n-1}/k_n = [0; q_n, q_{n-1}, \dots, q_1] \in (0,1)$ (for $n \ge 2$), \eqref{eq:unit_sum} and $\varepsilon_n/\varepsilon_{n+1} = q_{n+1} + \alpha_{n+1}$ yield
+\begin{equation}\label{eq:fundamental}
+  k_n \varepsilon_n (1 + \alpha_n \beta_n) \;=\; 1 \;=\; k_{n+1}\varepsilon_{n+1}(1 + \alpha_{n+1}\beta_{n+1}),
+  \qquad
+  \alpha_n^{-1} + \beta_n \;=\; q_{n+1} + \alpha_{n+1} + \beta_n \;=\; \beta_{n+1}^{-1} + \alpha_{n+1}.
+\end{equation}
+
+\subsection{Self-contained Three-Gap wave parameterization and dispersion measures}
+
+By the classical Three-Gap Theorem of S\'os~\cite{Sos1958} and Slater~\cite{Slater1967} (see also~\cite{GrahamVanLint1968,MarklofStrombergsson2017,Mozzochi2020,Stier2020}), for $m \ge 1$ the fractional parts $\{0\alpha\}, \{1\alpha\}, \dots, \{m\alpha\}$ partition $[0,1)$ into $m+1$ intervals (gaps) $p_1, \dots, p_{m+1} > 0$ summing to $1$. At $m+1 = k_{n-1} + k_n$ (the start of \emph{wave} $n$), the $k_n$ intervals of length $\varepsilon_n$ and $k_{n-1}$ intervals of length $\varepsilon_{n+1}$ partition $[0,1)$ exactly by \eqref{eq:unit_sum}. Each subsequent step $m \mapsto m+1$ splits one of the remaining intervals of current maximal length $\varepsilon_n - i\varepsilon_{n+1}$ into two pieces of lengths $\varepsilon_n - (i+1)\varepsilon_{n+1}$ and $\varepsilon_{n+1}$ during \emph{ripple} $i \in \{0, 1, \dots, q_{n+1}-1\}$. Hence every integer $m+1 \in [k_{n-1}+k_n, k_n+k_{n+1})$ is uniquely written as
+\begin{equation}\label{eq:wave_param}
+  m + 1 \;=\; k_{n-1} + (i + 1)k_n + j, \qquad 0 \le i \le q_{n+1} - 1, \quad 0 \le j \le k_n - 1,
+\end{equation}
+with ripple fraction $x \coloneqq j/k_n \in [0, 1)$. Setting $a = \alpha_n$, $b = \beta_n$, and $T \coloneqq b + i + 1 + x = (m+1)/k_n$, the three gap types have exact lengths, normalized sizes $X_r = (m+1)p_r$, and relative weights $w_r = \mathrm{mult}_r/(m+1)$ given in Table~\ref{tab:three_gap_types}. Direct algebra (Lean~4 \texttt{thm02}) verifies $\sum_{r=1}^3 \mathrm{mult}_r = m+1$ and $\sum_{r=1}^3 \mathrm{mult}_r \cdot p_r = k_n \varepsilon_n + k_{n-1}\varepsilon_{n+1} = 1$, hence $\sum_{r=1}^3 w_r = 1$ and $\sum_{r=1}^3 w_r X_r = 1$.
+
+\begin{table}[ht]
+\centering
+\caption{Exact self-contained Three-Gap distribution at wave $n$, ripple $i \in \{0,\dots,q_{n+1}-1\}$, and ripple fraction $x = j/k_n \in [0,1)$, where $a = \alpha_n$, $b = \beta_n$, and $T = b + i + 1 + x$.}
+\label{tab:three_gap_types}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{ccccc}
+\toprule
+Type $r$ & Length $p_r$ & Multiplicity $\mathrm{mult}_r$ & Relative weight $w_r$ & Normalized gap $X_r = (m+1)p_r$ \\
+\midrule
+$1$ & $\varepsilon_n - i\varepsilon_{n+1}$ & $k_n - j$ & $(1-x)/T$ & $T(1 - ia)/(1 + ab)$ \\
+$2$ & $\varepsilon_n - (i+1)\varepsilon_{n+1}$ & $j$ & $x/T$ & $T(1 - (i+1)a)/(1 + ab)$ \\
+$3$ & $\varepsilon_{n+1}$ & $k_{n-1} + ik_n + j$ & $(b+i+x)/T$ & $Ta/(1 + ab)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two special two-gap states recur throughout the analysis:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item \textbf{Wave-end state $\mathrm{last}(a, b)$:} At $(i = q_{n+1}-1, j = 0)$ of wave $n$ (so $m+1 = k_{n+1}$), only types~$1$ and~$3$ occur. Passing to next-wave parameters $(a, b) = (\alpha_{n+1}, \beta_{n+1})$ via $\varepsilon_n - (q_{n+1}-1)\varepsilon_{n+1} = (1+\alpha_{n+1})\varepsilon_{n+1}$ and $k_n/k_{n+1} = \beta_{n+1}$, the distribution consists of two atoms:
+  \begin{equation}\label{eq:last_state}
+    \mathrm{last}(a, b): \quad (w_{\mathrm{big}}, X_{\mathrm{big}}) = \Bigl(b,\;\frac{1+a}{1+ab}\Bigr),
+    \qquad (w_{\mathrm{sm}}, X_{\mathrm{sm}}) = \Bigl(1-b,\;\frac{1}{1+ab}\Bigr).
+  \end{equation}
+  \item \textbf{Wave-start state $\mathrm{start}(a, b)$:} At $(i = 0, j = 0)$ of wave $n+1$ (so $m+1 = k_n + k_{n+1}$), with the \emph{exact same} pair $(a, b) = (\alpha_{n+1}, \beta_{n+1})$, only types~$1$ and~$3$ occur:
+  \begin{equation}\label{eq:start_state}
+    \mathrm{start}(a, b): \quad (w_1, X_1) = \Bigl(\frac{1}{1+b},\;\frac{1+b}{1+ab}\Bigr),
+    \qquad (w_3, X_3) = \Bigl(\frac{b}{1+b},\;\frac{a(1+b)}{1+ab}\Bigr).
+  \end{equation}
+\end{itemize}
+
+We analyze the continuous R\'enyi-$q$ shortfall family~\cite{Renyi1961} alongside the classical measures of Sarnak, Series~\cite{Series1985}, and Ridley~\cite{Ridley1986,Ridley2026}:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{R\'enyi-$q$ shortfall ($q \in (0,\infty) \setminus \{1\}$) and continuous boundary limits:}
+  \begin{equation}\label{eq:renyi_def}
+    E_q(p) \;\coloneqq\; \log(m+1) - H_q(p) \;=\; \frac{1}{q-1}\log\!\left(\sum_{r=1}^3 w_r X_r^q\right),
+  \end{equation}
+  with continuous limits:
+  \begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+    \item \emph{Burg reverse-KL shortfall ($q \to 0^+$):} $E_{0^+}(p) \coloneqq \lim_{q\to 0^+} E_q(p)/q = -\sum_{r=1}^3 w_r \log X_r = \KL(u \| p)$, where $u$ is uniform on $m+1$ atoms.
+    \item \emph{Shannon entropy shortfall ($q = 1$):} $E_1(p) = \sum_{r=1}^3 w_r X_r \log X_r = \KL(p \| u)$~\cite{Shannon1948}.
+    \item \emph{Collision / variance shortfall ($q = 2$):} $E_2(p) = \log(1 + V(p))$, where $V(p) \coloneqq \sum_{r=1}^3 w_r(X_r - 1)^2 = \sum_{r=1}^3 w_r X_r^2 - 1$. Expanding directly from Table~\ref{tab:three_gap_types} (Lean~4 \texttt{thm03}) gives the exact concave quadratic in $x$ ($s = b+i$, $B = 1-ia$):
+    \begin{equation}\label{eq:var_quad}
+      V(a, b, i, x) \;=\; \frac{s(B-a)^2 + \bigl(a^2(2+3s) - 2aB(1+s) + B^2\bigr)x - 2a(B-a)x^2}{(1 + ab)^2}.
+    \end{equation}
+    \item \emph{Min-entropy / Sarnak discrepancy ($q = \infty$):} $E_\infty(p) = \log D(p)$, where $D(p) \coloneqq \max_r X_r = \frac{T(1 - ia)}{1 + ab}$.
+  \end{itemize}
+  \item \textbf{Normalized range:} $R(p) \coloneqq \max_r X_r - \min_r X_r$, equal to $R_a(a,b,i,x) = \frac{T(1-(i+1)a)}{1+ab}$ unless $i = q_{n+1}-1$ and $j > 0$, where $1-(i+1)a = a\alpha_{n+1} < a$ makes type~$2$ strictly smaller than type~$3$ and yields $R_b(a,b,i,x) = \frac{a(q_{n+1}+b+x)}{1+ab}$.
+  \item \textbf{Modular packing height $\im(z)$ and exact Lagrange identity:} By Series' cutting-sequence map~\cite{Series1985}, the vertical hyperbolic geodesic in $\HH = \{z \in \CC : \im(z) > 0\}$ ending at $\alpha$ projects into the modular fundamental domain $\mathcal{F} = \{|z| \ge 1, |\operatorname{Re} z| \le \frac{1}{2}\}$ as Euclidean semicircles $\gamma_n$ with real endpoints $-\beta_n$ and $\alpha_n^{-1}$. The apex height of $\gamma_n$ is its radius
+  \begin{equation}\label{eq:imz_lagrange}
+    \max_{z \in \gamma_n} \im(z) \;=\; \frac{1}{2}\bigl(\alpha_n^{-1} + \beta_n\bigr) \;=\; \frac{1}{2}\bigl(q_{n+1} + \alpha_{n+1} + \beta_n\bigr),
+  \end{equation}
+  whence $\limsup \im(z) = \frac{1}{2} L(\alpha)$, where $L(\alpha) \coloneqq \limsup_{n\to\infty}(q_{n+1}+\alpha_{n+1}+\beta_n)$ is the Lagrange number of $\alpha$~\cite{Markov1879,CusickFlahive1989}. Every geodesic $\gamma_n$ with $\beta_n \in (0,1)$ and $\alpha_n^{-1} > 1$ intersects the lower boundary arc $\{|z|=1, |\operatorname{Re} z| \le \frac{1}{2}\}$ (height $\le 1$), so $\liminf \im(z) \le 1$ universally. Conversely, for every periodic metallic irrational $\sigma_d = [0;\overline{d}]$ ($d \ge 2$, $\sigma_d^2 + d\sigma_d = 1$), the semicircle on $[-\sigma_d, d+\sigma_d]$ satisfies $(k+\sigma_d)(d-k+\sigma_d) \ge (1+\sigma_d)^2 > 1$ for $1 \le k \le d-1$ (staying strictly above $|z-k|=1$) and intersects $|z|=1$ at $\operatorname{Re} z = \frac{1 - \sigma_d(d+\sigma_d)}{d} = 0$, giving $\liminf\im(z) = 1$. Thus $\sup_{\alpha\not\asymp\varphi}\liminf\im(z) = 1$ is \emph{not} isolated at $\sm$, whereas the remaining nine cells of Ridley's table (Table~\ref{tab:master10}) and the entire continuous R\'enyi-$q$ spectrum ($q \in (0^+,\infty]$) are uniquely and isolatedly attained by $\sm$.
+\end{enumerate}
+
+\section{Refined Continued-Fraction Tail Lemma and Explicit Discretization Constants}\label{sec:cf_tails}
+
+Every irrational $\alpha \in \RR \setminus \QQ$ belongs to exactly one of four exhaustive asymptotic equivalence classes:
+\textbf{Class~1} ($\alpha \asymp \varphi$, $q_n = 1$ eventually),
+\textbf{Class~2.2} ($\alpha \asymp \sm = \sqrt{2}-1 = [0;\overline{2}]$, $q_n = 2$ eventually),
+\textbf{Class~2.1} ($q_n \in \{1,2\}$ eventually with both $1$ and $2$ occurring infinitely often), and
+\textbf{Class~3} ($q_n \ge 3$ i.o., split into \textbf{Class~3a} with $q_n \ge 4$ i.o.\ and \textbf{Class~3b} with $q_n \le 3$ eventually and $q_n = 3$ i.o.).
+
+\begin{lemma}[Refined continued-fraction transition lemma]\label{lem:cf_tails}
+Let $\alpha \in \RR \setminus \QQ$ with partial quotients $(q_n)$, remainders $\alpha_n$, and backward quotients $\beta_n$.
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item[(a)] \textup{(Class~2.1.)} Suppose $q_m \in \{1,2\}$ for all $m \ge N_0$ ($N_0 \ge 2$), with both $1$ and $2$ occurring infinitely often. Then $\alpha_m, \beta_m \in (\frac{1}{3}, \frac{3}{4})$ for all $m \ge N_0 + 2$, and for all $n \ge N_0 + 3$:
+  \begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+    \item For i.o.\ $n$ with $(q_n, q_{n+1}) = (1, 2)$: $\beta_n > \frac{4}{7}$, $\alpha_n < \frac{3}{7}$, and $\alpha_{n+1} > \frac{1}{3}$.
+    \item For i.o.\ $n$ with $(q_{n+1}, q_{n+2}) = (1, 2)$: $\alpha_{n+1} < \frac{3}{7}$, $\beta_n < \frac{3}{4}$, and $\beta_{n+1} > \frac{4}{7}$.
+    \item For i.o.\ $n$ with $(q_{n+1}, q_{n+2}) = (2, 1)$: $\alpha_{n+1} > \frac{4}{7}$, $\alpha_n < \frac{7}{18}$, and $\beta_n > \frac{1}{3}$.
+    \item \textup{(Fine 212 / 211 dichotomy.)} Either \textbf{(2.1-A)} $(q_n, q_{n+1}, q_{n+2}) = (2, 1, 2)$ occurs i.o., giving $\beta_n < \frac{3}{7}$, hence $\beta_{n+1} = (1+\beta_n)^{-1} > \frac{7}{10}$ and $\alpha_{n+1} < \frac{3}{7}$; or \textbf{(2.1-B)} $(2, 1, 2)$ occurs only finitely often, so every $1$ eventually lies in a run of at least two $1$s and $(q_{n+1}, q_{n+2}, q_{n+3}) = (2, 1, 1)$ occurs i.o., giving $\alpha_{n+2} > \frac{4}{7}$ and hence $\alpha_{n+1} = (2 + \alpha_{n+2})^{-1} < \frac{7}{18}$.
+  \end{itemize}
+  \item[(b)] \textup{(Class~3.)} In Class~3a, $q_{n+1} \ge 4$ i.o.\ gives $\alpha_n < \frac{1}{4}$ and $\beta_n \in (0,1)$; in Class~3b, $q_m \le 3$ eventually and $q_{n+1} = 3$ i.o.\ gives $\alpha_n < \frac{1}{3}$ and $\beta_n > \frac{1}{4}$. In both subcases, $q_{n+2} \ge 3$ (hence $\alpha_{n+1} < \frac{1}{3}$) holds infinitely often.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Since $N_0 \ge 2$, $\beta_{m-1} < 1$ for all $m \ge N_0 + 1$, so $q_m \in \{1,2\}$ implies $\alpha_m, \beta_m > \frac{1}{3}$ for all $m \ge N_0 + 1$. For $m \ge N_0 + 2$, $q_m \ge 1$ and $\alpha_{m+1}, \beta_{m-1} > \frac{1}{3}$ yield $\alpha_m, \beta_m < (1+\frac{1}{3})^{-1} = \frac{3}{4}$. Then for $n \ge N_0 + 3$ (ensuring $\beta_{n-1} < \frac{3}{4}$ and $\alpha_n < \frac{3}{4}$), $q_m = 1 \implies \beta_m, \alpha_{m-1} > \frac{4}{7}$, $q_m = 2 \implies \beta_m, \alpha_{m-1} < \frac{3}{7}$, $(2,1) \implies \alpha_n < (2+\frac{4}{7})^{-1} = \frac{7}{18}$, and in (2.1-A), $q_n = 2 \implies \beta_n < \frac{3}{7} \implies \beta_{n+1} = (1+\beta_n)^{-1} > \frac{7}{10}$. In (2.1-B), since $1$ and $2$ both occur i.o.\ and isolated $1$s occur only finitely often, $(2, 1, 1)$ occurs i.o., giving $\alpha_{n+2} = (1+\alpha_{n+3})^{-1} > \frac{4}{7}$ and $\alpha_{n+1} = (2+\alpha_{n+2})^{-1} < \frac{7}{18}$. All six inequality steps are verified in Lean~4 \texttt{thm04}.
+(b) Immediate from $\alpha_n = (q_{n+1}+\alpha_{n+1})^{-1} < q_{n+1}^{-1}$ and $\beta_n = (q_n+\beta_{n-1})^{-1} > (3+1)^{-1} = \frac{1}{4}$.
+\end{proof}
+
+\begin{lemma}[Explicit uniform discretization bounds]\label{lem:discretization}
+Fix a ripple $i \in \{0, 1\}$, $a \in (0, \frac{1}{2})$ (with $a \in (0, \frac{1}{3})$ if $i=1$), $b \in [0, 1]$, and target $x \in [0, 1)$. Realizing $x$ discretely on wave $n$ via $j_n = \lfloor x k_n \rfloor \in \{0, \dots, k_n - 1\}$ gives $x_n = j_n/k_n$ with $0 \le x - x_n < k_n^{-1}$. Then:
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+  \item $|D(a,b,i,x_n) - D(a,b,i,x)| \le k_n^{-1}$, $|R(a,b,i,x_n) - R(a,b,i,x)| \le k_n^{-1}$, and $|V(a,b,i,x_n) - V(a,b,i,x)| \le 5 k_n^{-1}$.
+  \item For every $q \in (0, \infty) \setminus \{1\}$, at fixed $a = a_{\max} \in (0, (i+1)^{-1})$ (reached after applying Karamata contraction in Lemma~\ref{lem:karamata}(b) at the discrete point $x_n$),
+  \begin{equation*}
+    \bigl|E_q(a_{\max},b,i,x_n) - E_q(a_{\max},b,i,x)\bigr| \;\le\; \left(1 + \frac{2}{|q-1|\,\min\bigl(a_{\max}^q,\, (1-(i+1)a_{\max})^q\bigr)}\right) k_n^{-1},
+  \end{equation*}
+  and at $q = 1$ (resp.\ $q \to 0^+$), $\bigl|\frac{\partial E_1}{\partial x}\bigr| \le 1 + |\log(1 - (i+1)a_{\max})| + e^{-1}$ (resp.\ $\bigl|\frac{\partial E_{0^+}}{\partial x}\bigr| \le 1 + |\log(a_{\max}(1-(i+1)a_{\max}))|$) uniformly for all $b \in [0, 1]$ and $x \in [0, 1]$.
+\end{enumerate}
+In particular, after applying Lemma~\ref{lem:karamata}(b) ($E_q(a,b,i,x_n) \ge E_q(a_{\max},b,i,x_n)$) at the discrete point $x_n$ first, the discretization error is $O_{a_{\max}, q}(k_n^{-1}) \to 0$ uniformly in $b \in [0,1]$ without needing any lower bound on $a > 0$.
+\end{lemma}
+
+\begin{proof}
+For $D$ and $R$, the slopes in $x$ are at most $(1-ia)/(1+ab) \le 1$; for $V$, differentiating \eqref{eq:var_quad} on $a \in (0,\frac{1}{2}), b \in [0,1], i \in \{0,1\}, x \in [0,1]$ gives $|\partial_x V| \le 5$. Crucially, for $E_q$ on a box $(0, a_{\max}] \times [b_{\min}, 1]$ where $a$ may approach $0$ (as in Class~3a), we apply Karamata contraction in $a$ (Lemma~\ref{lem:karamata}(b)) \emph{at the discrete point $x_n$ first}, yielding $E_q(a,b,i,x_n) \ge E_q(a_{\max}, b, i, x_n)$ for all $a \in (0, a_{\max}]$. Now $a = a_{\max} > 0$ is fixed away from $0$ and $(i+1)^{-1}$, so $A_q - B_q x \ge \min(a_{\max}^q, (1-(i+1)a_{\max})^q) > 0$ and $b+i+1+x \ge 1$ uniformly in $b, x \in [0,1]$. Differentiating \eqref{eq:Eq_factor} gives explicit finite Lipschitz constants in $x$ depending only on $(a_{\max}, i, q)$ (at $q = 1$, $|t \log t| \le e^{-1}$ on $(0,1]$ gives $|\partial_x E_1| \le 1 + |\log(1-(i+1)a_{\max})| + e^{-1}$), whence $|E_q(a_{\max},b,i,x_n) - E_q(a_{\max},b,i,x)| \le C(a_{\max}, i, q) k_n^{-1} \to 0$ as $n \to \infty$.
+\end{proof}
+
+\section{Closed-Form All-\texorpdfstring{$q$}{q} Unimodality, Universal \texorpdfstring{$U(q)$}{U(q)} Cancellation, and Karamata Majorization}\label{sec:closed_karamata}
+
+The key structural discovery enabling a complete continuous-$q$ theory is that the $q$-th moment $S_q = \sum_{r=1}^3 w_r X_r^q$ on every Three-Gap ripple is the product of $(b+i+1+x)^{q-1}$ and an \emph{affine} function of $x$.
+
+\begin{theorem}[Closed-form all-$q$ unimodality and universal $U(q)$ cancellation]\label{thm:closed_karamata}
+Fix $a \in (0, (i+1)^{-1})$, $b \in [0, 1]$, and $i \in \{0, 1\}$. For every $q \in (0, \infty) \setminus \{1\}$, define
+\begin{equation}\label{eq:Aq_Bq_def}
+  A_q \;\coloneqq\; (1 - ia)^q + (b + i)a^q \;>\; 0, \qquad
+  B_q \;\coloneqq\; (1 - ia)^q - \bigl(1 - (i+1)a\bigr)^q - a^q, \qquad
+  \Lambda_q \;\coloneqq\; \frac{B_q}{q - 1} \;>\; 0.
+\end{equation}
+Then:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textup{(Exact affine factorization.)} For all $x \in [0, 1]$,
+  \begin{equation}\label{eq:Eq_factor}
+    E_q(a, b, i, x) \;=\; \log(b + i + 1 + x) \;+\; \frac{1}{q-1}\log(A_q - B_q x) \;-\; \frac{q}{q-1}\log(1 + ab).
+  \end{equation}
+  \item \textup{(Strict unimodality for all $q \in (0^+, \infty)$.)} The derivative
+  \begin{equation}\label{eq:dEq_dx}
+    \frac{\partial E_q}{\partial x}(a, b, i, x) \;=\; \frac{A_q - (b + i + 1)\Lambda_q - q\Lambda_q x}{(b + i + 1 + x)(A_q - B_q x)}
+  \end{equation}
+  has a strictly decreasing affine numerator in $x$. Consequently, for \emph{every} $q \in (0,\infty)$ and the Burg limit $q \to 0^+$, $x \mapsto E_q(a, b, i, x)$ is strictly unimodal on $[0, 1]$: its minimum occurs at an endpoint $x \in \{0, 1\}$, and its unique unconstrained critical point is
+  \begin{equation}\label{eq:xq_star}
+    x_q^*(a, b, i) \;=\; \frac{A_q}{q\Lambda_q} \;-\; \frac{b + i + 1}{q}.
+  \end{equation}
+  \item \textup{(Closed-form ripple maximum and universal $U(q)$ cancellation.)} Whenever $x_q^* \in (0, 1)$,
+  \begin{equation}\label{eq:Eq_max_closed}
+    E_q^{\max}(a, b, i) \;\coloneqq\; \max_{x \in [0, 1]} E_q(a, b, i, x) \;=\; \frac{q}{q-1}\log\!\left(\frac{A_q + (b + i + 1)B_q}{q(1 + ab)}\right) \;-\; \log\Lambda_q.
+  \end{equation}
+  For $q > 1$, separating the singular universal function $U(q) \coloneqq -\log\frac{q}{q-1} - \frac{\log q}{q-1}$ (which is independent of $a, b, i$) gives
+  \begin{equation}\label{eq:U_cancellation}
+    E_q^{\max}(a, b, i) \;=\; U(q) + R_i(a, b, q),
+  \end{equation}
+  where
+  \begin{align}
+    R_0(a, b, q) &= \frac{q}{q-1}\log\!\left(\frac{2 + b - (1+b)(1-a)^q - a^q}{1 + ab}\right) - \log\bigl(1 - (1-a)^q - a^q\bigr), \label{eq:R0_def} \\
+    R_1(a, b, q) &= \frac{q}{q-1}\log\!\left(\frac{(3+b)(1-a)}{1+ab}\Bigl(1 - \frac{2+b}{3+b}r_1^q - \frac{1}{3+b}r_2^q\Bigr)\right) - \log\bigl(1 - r_1^q - r_2^q\bigr), \label{eq:R1_def}
+  \end{align}
+  with $r_1 = \frac{1-2a}{1-a} \in (0, 1)$ and $r_2 = \frac{a}{1-a} \in (0, 1)$.
+  \item \textup{(Burg $q \to 0^+$ closed form.)} On ripple $i = 0$, $E_{0^+}(a,b,0,x) = \log(1+ab) - \log(1+b+x) - \log(a(1-a)) - C_0/(1+b+x)$ where $C_0 \coloneqq -(1+b)\log(1-a) - \log a$, with unique critical point $x_{0^+}^* = C_0 - (1+b)$ and maximum $E_{0^+}^{\max}(a, b, 0) = \log(1+ab) - \log C_0 - \log(a(1-a)) - 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Substitute Table~\ref{tab:three_gap_types} into $\sum_{r=1}^3 w_r X_r^q$: since $w_r X_r^q = \frac{T^{q-1}}{(1+ab)^q} \cdot \bigl((1-x)(1-ia)^q + x(1-(i+1)a)^q + (b+i+x)a^q\bigr) = \frac{T^{q-1}(A_q - B_q x)}{(1+ab)^q}$, taking $\frac{1}{q-1}\log$ gives \eqref{eq:Eq_factor}. Since $t \mapsto t^q$ is strictly convex for $q > 1$ and strictly concave for $q \in (0,1)$, and $1 - ia = (1 - (i+1)a) + a$ with both summands positive, we have $B_q > 0$ for $q > 1$ and $B_q < 0$ for $q \in (0,1)$, hence $\Lambda_q = B_q/(q-1) > 0$ for all $q \in (0,\infty) \setminus \{1\}$.
+
+(2) Differentiating \eqref{eq:Eq_factor} gives $\frac{\partial E_q}{\partial x} = \frac{1}{T} - \frac{\Lambda_q}{A_q - B_q x} = \frac{A_q - (b+i+1)\Lambda_q - q\Lambda_q x}{T(A_q - B_q x)}$. Since $T > 0$, $A_q - B_q x > 0$, and $q\Lambda_q > 0$, the numerator decreases strictly linearly in $x$, proving strict unimodality and \eqref{eq:xq_star}. At $q=1$, $\partial_x^2 E_1 = -T^{-2} < 0$; at $q \to 0^+$, $\partial_x E_{0^+} = (C_0 - T)/T^2$ has strictly decreasing linear numerator $C_0 - (1+b+x)$, yielding~(4) directly.
+
+(3) Substituting \eqref{eq:xq_star} into $T(x_q^*) = \frac{q-1}{q}\frac{A_q + (b+i+1)B_q}{B_q}$ and $A_q - B_q x_q^* = \frac{1}{q}(A_q + (b+i+1)B_q)$ yields
+\[
+  \sum_{r=1}^3 w_r X_r^q\Big|_{x=x_q^*} \;=\; \frac{(A_q + (b+i+1)B_q)^q}{q^q\,\Lambda_q^{q-1}\,(1+ab)^q},
+\]
+and taking $\frac{1}{q-1}\log$ gives \eqref{eq:Eq_max_closed}. For $q > 1$, writing $\Lambda_q = B_q/(q-1)$ separates $-\frac{q}{q-1}\log q + \log(q-1) = -\log\frac{q}{q-1} - \frac{\log q}{q-1} = U(q)$, leaving \eqref{eq:R0_def} for $i=0$. For $i=1$, factoring $(1-a)^q$ out of $A_q + (2+b)B_q = (3+b)(1-a)^q - (2+b)(1-2a)^q - a^q$ and out of $B_q = (1-a)^q - (1-2a)^q - a^q$ yields $\bigl(\frac{q}{q-1}\cdot q - q\bigr)\log(1-a) = \frac{q}{q-1}\log(1-a)$, giving \eqref{eq:R1_def}.
+\end{proof}
+
+Next, we establish two universal monotonicity lemmas that eliminate $a$-dependence across all boxes for \emph{every} Csisz\'ar $f$-divergence simultaneously, and control $b$-dependence across all $q \in (0^+,\infty]$.
+
+\begin{lemma}[Universal Karamata majorization in $a$]\label{lem:karamata}
+Let $\phi : (0,\infty) \to \RR$ be any $C^1$ strictly convex function, and let $\Phi_\phi(p) \coloneqq \sum_r w_r \phi(X_r)$ denote the induced Csisz\'ar $f$-divergence (so $E_q$ is a strictly increasing function of $\Phi_{\phi_q}$ with $\phi_q(t) = \frac{t^q - 1}{q-1}$ for $q \neq 1$, $\phi_1(t) = t\log t$, and $\phi_{0^+}(t) = -\log t$).
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item[(a)] \textup{(Mean-preserving spread on $\mathrm{last}(a,b)$.)} For every $b \in (0,1)$, $a \mapsto \Phi_\phi(\mathrm{last}(a,b))$ (and hence $a \mapsto E_q(\mathrm{last}(a,b))$ for all $q \in (0^+, \infty]$) is strictly increasing on $(0, 1)$.
+  \item[(b)] \textup{(Mean-preserving contraction on ripples $i=0, 1$.)} For every $b \in [0, 1]$ and $x \in [0, 1]$ (with $x + b > 0$), $a \mapsto \Phi_\phi(a, b, 0, x)$ is strictly decreasing on $(0, \frac{1}{2})$, and $a \mapsto \Phi_\phi(a, b, 1, x)$ is strictly decreasing on $(0, \frac{1}{3})$. In particular, $a \mapsto E_q(a, b, i, x)$ is strictly decreasing in $a$ across all three non-silver parameter boxes for every $q \in (0^+,\infty]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Write $X_{\mathrm{big}} = 1 + u(a,b)$ and $X_{\mathrm{sm}} = 1 - v(a,b)$ with $u = \frac{a(1-b)}{1+ab}$ and $v = \frac{ab}{1+ab}$. For $0 < a_1 < a_2 < 1$ and $b \in (0,1)$, Lean~4 \texttt{thm05} certifies $\partial_a u = \frac{1-b}{(1+ab)^2} > 0$ and $\partial_a v = \frac{b}{(1+ab)^2} > 0$. Since the weights $w_{\mathrm{big}} = b, w_{\mathrm{sm}} = 1-b$ are fixed and $X_{\mathrm{sm}} < 1 < X_{\mathrm{big}}$, increasing $a$ strictly dilates the support while preserving the mean $1$:
+\[
+  \frac{\partial}{\partial a}\Phi_\phi(\mathrm{last}(a,b)) \;=\; b\,\phi'(X_{\mathrm{big}})\frac{\partial u}{\partial a} - (1-b)\phi'(X_{\mathrm{sm}})\frac{\partial v}{\partial a} \;=\; \frac{b(1-b)}{(1+ab)^2}\bigl(\phi'(X_{\mathrm{big}}) - \phi'(X_{\mathrm{sm}})\bigr) \;>\; 0.
+\]
+(b) On ripple $i \in \{0, 1\}$, the relative weights $w_1 = \frac{1-x}{T}$, $w_2 = \frac{x}{T}$, $w_3 = \frac{b+i+x}{T}$ are \emph{independent of $a$}. For $i=0, a \in (0,\frac{1}{2})$ (resp.\ $i=1, a \in (0,\frac{1}{3})$), the normalized gaps satisfy $X_3 < X_2 < X_1$, while Lean~4 \texttt{thm06} certifies $\partial_a X_1 \le 0$, $\partial_a X_2 < 0$, and $\partial_a X_3 > 0$. Since $\sum_{r=1}^3 w_r \partial_a X_r = \partial_a(1) = 0$, we have $w_3 \partial_a X_3 = -w_1 \partial_a X_1 - w_2 \partial_a X_2$ and therefore
+\[
+  \frac{\partial}{\partial a}\Phi_\phi(a, b, i, x) \;=\; w_1\bigl(-\partial_a X_1\bigr)\bigl(\phi'(X_3) - \phi'(X_1)\bigr) \;+\; w_2\bigl(-\partial_a X_2\bigr)\bigl(\phi'(X_3) - \phi'(X_2)\bigr) \;<\; 0
+\]
+by strict increasingness of $\phi'$~\cite{MarshallOlkinArnold2011}. Taking limits gives the same monotonicity for $E_\infty = \log X_1$ and $E_{0^+}$.
+\end{proof}
+
+\begin{lemma}[Universal $b$-monotonicity on $\mathrm{last}(a,b)$, $\mathrm{start}(a,b)$, and $E_q^{\max}$]\label{lem:b_mono}
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item[(a)] \textup{($\mathrm{last}(a,b)$ for all $q \in (0^+, \infty]$.)} For every $a \in (0, 1)$ and $q \in (0, \infty) \setminus \{1\}$, $b \mapsto E_{\mathrm{last}}(a, b, q)$ is strictly unimodal on $(0, 1)$ with unique critical point
+  \begin{equation}\label{eq:bcrit}
+    b_{\mathrm{crit}}(a, q) \;\coloneqq\; \frac{(1+a)^q - 1 - qa}{a(q-1)\bigl((1+a)^q - 1\bigr)} \;\in\; \bigl(0, \tfrac{1}{2}\bigr).
+  \end{equation}
+  In particular, $\frac{\partial E_{\mathrm{last}}}{\partial b}(a, b, q) < 0$ for \emph{all} $a \in (0, 1)$, $b \in [\frac{1}{2}, 1)$, and $q \in (0^+, \infty]$.
+  \item[(b)] \textup{($\mathrm{start}(a,b)$ for $q \ge 2$.)} For every $q \ge 2$ and $a \in (0, \frac{1}{3}]$, $b \mapsto E_{\mathrm{start}}(a, b, q)$ is strictly increasing on $[0, 1)$ and strictly decreasing in $a \in (0, 1)$.
+  \item[(c)] \textup{(Fractional-linear $b$-monotonicity of $E_q^{\max}$.)} For $q > 1$, $\frac{\partial R_0}{\partial b}(a, b, q) > 0$ for all $b \in [0, 1]$ iff $(1-2a) + a^{q+1} > (1-a)^{q+1}$; this holds for $a = \frac{1}{3}$ for all $q \ge 2$, for $a = \frac{7}{18}$ for all $q \ge 3$, and for $a = \frac{3}{7}$ for all $q \ge 4$. On ripple $i=1$, $\frac{\partial R_1}{\partial b}(\frac{1}{4}, b, q) > 0$ for all $b \in [0, 1]$ and all $q \ge 2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Set $M_q \coloneqq (1+a)^q - 1$. Differentiating $E_{\mathrm{last}}(a,b,q) = \frac{1}{q-1}\log(1 + b M_q) - \frac{q}{q-1}\log(1+ab)$ gives
+\[
+  (1+ab)(1+b M_q)\frac{\partial E_{\mathrm{last}}}{\partial b} \;=\; \frac{M_q - qa}{q-1} - a M_q b,
+\]
+which is strictly decreasing linear in $b$ with unique root $b_{\mathrm{crit}}(a,q)$. To prove $b_{\mathrm{crit}}(a,q) < \frac{1}{2}$ for all $a > 0, q > 0, q \neq 1$, define $h_q(a) \coloneqq (2 + a(q+1)) - (1+a)^q(2 - a(q-1))$. Then $h_q(0) = 0$ and
+\[
+  h_q'(a) \;=\; (q+1)\Bigl[1 - (1+a)^{q-1}\bigl(1 - a(q-1)\bigr)\Bigr].
+\]
+Since $\frac{d}{da}\bigl[(1+a)^{q-1}(1 - a(q-1))\bigr] = -q(q-1)a(1+a)^{q-2}$, we have $h_q'(a) > 0$ for $q > 1$ (so $h_q(a) > 0$) and $h_q'(a) < 0$ for $q \in (0,1)$ (so $h_q(a) < 0$); dividing by $a(q-1)M_q$ yields $b_{\mathrm{crit}}(a,q) < \frac{1}{2}$ in both regimes. Passing to $q \to 0^+$ (giving $\log(1+a) > \frac{2a}{2+a}$), $q \to 1$, and $q \to \infty$ completes~(a).
+
+(b) In $\mathrm{start}(a,b)$, weights $w_1 = \frac{1}{1+b}, w_3 = \frac{b}{1+b}$ are independent of $a$ while $X_1 = \frac{1+b}{1+ab}$ decreases and $X_3 = \frac{a(1+b)}{1+ab} < X_1$ increases in $a$, so Karamata gives $\partial_a E_{\mathrm{start}} < 0$. Moreover, $S_q(\mathrm{start}) = \frac{(1+b)^{q-1}}{(1+ab)^q}(1 + ba^q)$, where $1+ba^q$ strictly increases in $b$ and the derivative of $\frac{(1+b)^{q-1}}{(1+ab)^q}$ has numerator $(q-1)(1+ab) - qa(1+b) > 0$ for all $q \ge 2$, $a \le \frac{1}{3}$, $b \in [0, 1)$ (Lean~4 \texttt{thm07}).
+
+(c) In \eqref{eq:R0_def}, the second term is independent of $b$, and the first log argument is the fractional-linear function $b \mapsto \frac{(2 - (1-a)^q - a^q) + (1 - (1-a)^q)b}{1 + ab}$, whose derivative has $b$-independent numerator $(1-2a) - (1-a)^{q+1} + a^{q+1}$ (Lean~4 \texttt{thm08}). Since $(1-a)^{q+1}$ decreases in $q$, the threshold checks $(\frac{2}{3})^3 < \frac{1}{3}$, $(\frac{11}{18})^4 < \frac{2}{9}$, and $(\frac{4}{7})^5 < \frac{1}{7}$ (Lean~4 \texttt{thm08}) prove positivity for $q \ge 2, 3, 4$ respectively. Similarly, in \eqref{eq:R1_def} at $a = \frac{1}{4}$, the fractional-linear numerator is $\frac{1}{4}(\frac{3}{4})^q(1 - 2(\frac{2}{3})^q + 3^{-q}) > 0$ for all $q \ge 2$ since $2(\frac{2}{3})^2 = \frac{8}{9} < 1$ (Lean~4 \texttt{thm08}).
+\end{proof}
+
+\section{Universal All-\texorpdfstring{$q$}{q} Silver-Mean Extremality and the Golden--Silver Phase Transition}\label{sec:allq_main}
+
+We first record the exact hyperbolic-secant cumulant structure of two-gap states, which simultaneously yields a $5$-line analytic proof of $(0, 1]$-extremality without any $q$-partition and a $5$-line proof of uniqueness of the golden--silver phase transition $q_*$.
+
+\begin{lemma}[Exact $\sech^2$ cumulant identity and Green-kernel monotonicity on ${(0, 1]}$]\label{lem:sech2}
+For any two-gap state $\mathrm{last}(a,b)$ with cumulant generating function $\psi_{a,b}(q) \coloneqq \log\bigl(b X_{\mathrm{big}}^q + (1-b) X_{\mathrm{sm}}^q\bigr) = (q-1) E_{\mathrm{last}}(a, b, q)$:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textup{(Exact $\sech^2$ curvature.)} For all $q \in \RR$,
+  \begin{equation}\label{eq:psi_sech2}
+    \psi_{a,b}''(q) \;=\; \frac{\bigl(\log(1+a)\bigr)^2}{4}\,\sech^2\!\left(\frac{q}{2}\log(1+a) + \frac{1}{2}\log\frac{b}{1-b}\right).
+  \end{equation}
+  In particular, for $\gm = \varphi - 1$ and $\sm = \sqrt{2}-1$, the quadratic-ring identities $\frac{\gm}{1-\gm} = \varphi = 1+\gm$ and $\frac{\sm}{1-\sm} = \frac{1}{\sqrt{2}} = (1+\sm)^{-1}$ (Lean~4 \texttt{thm09}, zero axioms) specialize \eqref{eq:psi_sech2} to
+  \begin{equation}\label{eq:sech2_gold_silver}
+    \psi_{\gm}''(q) \;=\; \frac{(\log\varphi)^2}{4}\,\sech^2\!\left(\frac{q+1}{2}\log\varphi\right),
+    \qquad
+    \psi_{\sm}''(q) \;=\; \frac{(\log\sqrt{2})^2}{4}\,\sech^2\!\left(\frac{q-1}{2}\log\sqrt{2}\right).
+  \end{equation}
+  \item \textup{(Green-kernel representation on $(0, 1]$.)} For all $q \in (0, 1)$ (extending continuously to $q \to 0^+$ and $q \to 1^-$),
+  \begin{equation}\label{eq:green_kernel}
+    \frac{E_{\mathrm{last}}(a, b, q)}{q} \;=\; \frac{-\psi_{a,b}(q)}{q(1-q)} \;=\; \int_0^1 \psi_{a,b}''(t)\, K_q(t)\, dt,
+    \qquad K_q(t) \coloneqq \begin{cases} t/q, & 0 \le t \le q, \\ (1-t)/(1-q), & q \le t \le 1, \end{cases}
+  \end{equation}
+  with $\int_0^1 K_q(t)\,dt = \frac{1}{2}$. Consequently:
+  \begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+    \item For \emph{every} $a \in (0, 1)$, $b \in (0, 1)$, and $q \in (0^+, 1]$, $E_{\mathrm{last}}(a,b,q)/q \le \frac{1}{8}(\log(1+a))^2$.
+    \item $q \mapsto E_{\mathrm{last}}(\sm, \sm, q)/q$ is \textbf{strictly increasing} on $[0^+, 1]$ (since $\psi_{\sm}'''(t) > 0$ on $(0,1)$).
+    \item Whenever $b \ge \frac{1}{2}$, $q \mapsto E_{\mathrm{last}}(a, b, q)/q$ is \textbf{strictly decreasing} on $[0^+, 1]$ (since $\psi_{a,b}'''(t) < 0$ on $(0,1)$).
+  \end{itemize}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Differentiating $\psi_{a,b}(q) = \log(b(1+a)^q + 1-b) - q\log(1+ab)$ twice gives $\psi_{a,b}''(q) = \frac{b(1-b)(\log(1+a))^2 (1+a)^q}{(b(1+a)^q + 1-b)^2}$, and dividing numerator and denominator by $b(1-b)(1+a)^q$ yields \eqref{eq:psi_sech2}.
+
+(2) Since $\psi_{a,b}(0) = \psi_{a,b}(1) = 0$, integration by parts twice against the positive Green kernel $K_q(t)$ of $-\frac{d^2}{dt^2}$ on $[0,1]$ yields \eqref{eq:green_kernel}. Since $\sech^2 \le 1$ and $\int_0^1 K_q(t)\,dt = \frac{1}{2}$, we immediately obtain $E_{\mathrm{last}}(a,b,q)/q \le \frac{1}{8}(\log(1+a))^2$. For monotonicity in $q$, observe that $\frac{\partial K_q}{\partial q}(t)$ equals $-t/q^2 < 0$ on $(0, q)$ and $(1-t)/(1-q)^2 > 0$ on $(q, 1)$, with total integral $\int_0^1 \frac{\partial K_q}{\partial q}(t)\,dt = 0$. Therefore $\frac{d}{dq}\int_0^1 \psi''(t) K_q(t)\,dt = \int_0^1 (\psi''(t) - \psi''(q))\frac{\partial K_q}{\partial q}(t)\,dt$, which is strictly positive whenever $\psi''$ is strictly increasing on $(0, 1)$ (true for $\sm$ because $\frac{t-1}{2}\log\sqrt{2} < 0$ on $(0,1)$) and strictly negative whenever $\psi''$ is strictly decreasing on $(0, 1)$ (true whenever $b \ge \frac{1}{2}$ because $\frac{t}{2}\log(1+a) + \frac{1}{2}\log\frac{b}{1-b} > 0$ on $(0,1)$).
+\end{proof}
+
+\begin{theorem}[Universal All-$q$ $\sup\liminf E_q$ and Unique Golden--Silver Phase Transition]\label{thm:allq_liminf}
+For every $q \in (0, \infty]$ and the Burg limit $q \to 0^+$:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textup{(Silver-mean extremality and strict isolation for all $q \in (0^+, \infty]$.)}
+  \[
+    \sup_{\alpha \not\asymp \varphi} \liminf_{m \to \infty} E_q^{(m)}(\alpha) \;=\; E_q^{\min}(\sm) \;\coloneqq\; E_{\mathrm{last}}(\sm, \sm, q),
+  \]
+  attained if and only if $\alpha \asymp \sm$, with an explicit strict isolation gap $\sup_{\alpha \not\asymp \varphi, \sm} \liminf E_q(\alpha) < E_q^{\min}(\sm)$ for all $q \in (0^+, \infty]$.
+  \item \textup{(Unique golden--silver phase transition.)} There exists a \textbf{unique} critical exponent $q_* \in (12.569529, 12.569530)$ (with $E_{q_*}^{\min}(\varphi) = E_{q_*}^{\min}(\sm) \in (0.1298687, 0.1298688)$) such that:
+  \begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+    \item for all $q \in (0^+, q_*)$, $\liminf E_q(\varphi) > \liminf E_q(\sm)$;
+    \item for all $q \in (q_*, \infty]$, $\liminf E_q(\sm) > \liminf E_q(\varphi)$, so $\sm = \sqrt{2}-1$ is the \textbf{unique isolated global maximizer of $\liminf E_q(\alpha)$ over all irrationals $\alpha \in \RR \setminus \QQ$}.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+First, for $\alpha \asymp \sm$ (Class~2.2), $q_{n+1}=2$ eventually and $(\alpha_n, \beta_n) \to (\sm, \sm)$, so by strict unimodality on each ripple $i \in \{0, 1\}$ (Theorem~\ref{thm:closed_karamata}(2)), $\liminf E_q(\sm) = \min\bigl(E_{\mathrm{last}}(\sm,\sm,q), E_{\mathrm{start}}(\sm,\sm,q)\bigr)$. Since $X_{\mathrm{big}}(\mathrm{last}) = \frac{1+\sm}{1+\sm^2} = \frac{1+\sqrt{2}}{2} = X_1(\mathrm{start})$ while $X_{\mathrm{sm}}(\mathrm{last}) = \frac{1}{1+\sm^2} = \frac{2+\sqrt{2}}{4} > \frac{\sqrt{2}}{4} = \frac{\sm(1+\sm)}{1+\sm^2} = X_3(\mathrm{start})$, the two-gap state $\mathrm{start}(\sm,\sm)$ is a strict mean-preserving spread of $\mathrm{last}(\sm,\sm)$, whence $E_{\mathrm{last}}(\sm,\sm,q) < E_{\mathrm{start}}(\sm,\sm,q)$ for all $q \in (0^+,\infty)$ (with equality $\log\frac{1+\sqrt{2}}{2}$ at $q=\infty$). Thus $\liminf E_q(\sm) = E_{\mathrm{last}}(\sm,\sm,q)$. The same argument gives $\liminf E_q(\varphi) = E_{\mathrm{last}}(\gm,\gm,q)$.
+
+\textbf{Part (1): Isolation off $\sm$ across all $q \in (0^+, \infty]$.} We split $(0^+, \infty]$ into three exhaustive regimes:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \emph{Regime $q \in (0^+, 1]$ (purely analytic via Lemma~\ref{lem:sech2}, zero $q$-partition):}
+  By Lemma~\ref{lem:sech2}(2), $E_{\mathrm{last}}(\sm,\sm,q)/q \ge E_{0^+}(\sm,\sm) \in (0.0147917, 0.0147918)$.
+  In Class~3 ($\alpha_{n+1} < \frac{1}{3}$ i.o.), $E_{\mathrm{last}}(a,b,q)/q \le \frac{1}{8}(\log\frac{4}{3})^2 < 0.0103452 < E_{0^+}(\sm,\sm)$.
+  In Class~2.1-A ($(2,1,2)$ i.o., $a < \frac{3}{7}, b > \frac{7}{10} > \frac{1}{2}$), Lemmas~\ref{lem:karamata}(a), \ref{lem:b_mono}(a), and~\ref{lem:sech2}(2) give $E_{\mathrm{last}}(a,b,q)/q < E_{\mathrm{last}}(\frac{3}{7}, \frac{7}{10}, q)/q \le E_{0^+}(\frac{3}{7}, \frac{7}{10}) < 0.0126919 < E_{0^+}(\sm,\sm)$.
+  In Class~2.1-B ($(2,1,1)$ i.o., $a < \frac{7}{18}$), Lemma~\ref{lem:sech2}(2) gives $E_{\mathrm{last}}(a,b,q)/q \le \frac{1}{8}(\log\frac{25}{18})^2 < 0.0134901 < E_{0^+}(\sm,\sm)$.
+  \item \emph{Regime $q \in [1, 151]$ (pure-$\QQ$ certified monotone intervals, Module~M3):}
+  For Class~2.1 (unified, via $(q_{n+1}, q_{n+2})=(1,2) \implies a < \frac{3}{7}, b > \frac{4}{7} > \frac{1}{2}$), Lemmas~\ref{lem:karamata}(a) and~\ref{lem:b_mono}(a) give $E_{\mathrm{last}}(a,b,q) < E_{\mathrm{last}}(\frac{3}{7}, \frac{4}{7}, q)$. For $q \ge 20$, $E_{\mathrm{last}}(\frac{3}{7}, \frac{4}{7}, q) \le \log\frac{70}{61} < 0.13763 < 0.15181 < E_{\mathrm{last}}(\sm,\sm,20) \le E_{\mathrm{last}}(\sm,\sm,q)$; on $[1, 20]$, Module~M3 certifies a $74$-step exact monotone partition $E_{\mathrm{last}}(\frac{3}{7},\frac{4}{7},q_{k+1}) < E_{\mathrm{last}}(\sm,\sm,q_k)$.
+  For Class~3 ($a < \frac{1}{3}, b \in (0,1)$), on $[1, 16]$ we bound $E_{\mathrm{last}}(a,b,q) \le E_{\mathrm{last}}(\frac{1}{3}, b_{\mathrm{crit}}(\frac{1}{3},q), q)$ across $13$ monotone intervals. On $[16, 151]$, we partition $a \in (0, \frac{1}{3}]$ into six subintervals $[0,\frac{1}{7}] \cup [\frac{1}{7},\frac{1}{5}] \cup [\frac{1}{5},\frac{1}{4}] \cup [\frac{1}{4},\frac{2}{7}] \cup [\frac{2}{7},\frac{11}{36}] \cup [\frac{11}{36},\frac{1}{3}]$: on $[0,\frac{1}{7}]$, $E_{\mathrm{last}} \le \log\frac{8}{7} < E_{\mathrm{last}}(\sm,\sm,16)$; on each $[a_{\mathrm{lo}}, a_{\mathrm{hi}}]$ and each of $32$ monotone $q$-intervals covering $[16, 151]$, we choose a rational threshold $b_c$ and certify via Lemma~\ref{lem:b_mono}(a)--(b) that $E_{\mathrm{start}}(a_{\mathrm{lo}}, b_c, q_{k+1}) < E_{\mathrm{last}}(\sm,\sm,q_k)$ (for $b \le b_c$) and $E_{\mathrm{last}}(a_{\mathrm{hi}}, \max(b_c, b_{\mathrm{crit}}), q_{k+1}) < E_{\mathrm{last}}(\sm,\sm,q_k)$ (for $b \ge b_c$), proving $\min(E_{\mathrm{last}}, E_{\mathrm{start}}) < E_{\mathrm{last}}(\sm,\sm,q)$ throughout $[16, 151]$.
+  \item \emph{Regime $q \in [151, \infty]$ (analytic tail):} For every $\alpha \not\asymp \varphi, \sm$, Theorem~\ref{thm:classical}(a) gives $\min(D_{\mathrm{last}}, D_{\mathrm{start}}) \le \frac{6}{5}$ infinitely often, hence $\liminf E_q(\alpha) \le \log\frac{6}{5}$ for all $q \in (0,\infty]$. Meanwhile, for all $q \ge 151$,
+  \[
+    E_{\mathrm{last}}(\sm, \sm, q) \;\ge\; \log\frac{1+\sqrt{2}}{2} + \frac{\log\sm}{q-1} \;\ge\; \log\frac{1+\sqrt{2}}{2} + \frac{\log\sm}{150} \;>\; \log\frac{6}{5}
+  \]
+  (certified in pure-$\QQ$ Module~M3 with strict margin $> 2.9 \times 10^{-5}$).
+\end{itemize}
+
+\textbf{Part (2): Uniqueness of the golden--silver phase transition $q_*$.}
+Define $F(q) \coloneqq \psi_{\sm}(q) - \psi_{\gm}(q) = (q-1)\bigl(E_{\mathrm{last}}(\sm,\sm,q) - E_{\mathrm{last}}(\gm,\gm,q)\bigr)$ on $[0, \infty)$. Then $F(0) = F(1) = 0$, $F'(0) = E_{0^+}(\gm,\gm) - E_{0^+}(\sm,\sm) > 0$, and $F'(1) = E_1(\sm,\sm) - E_1(\gm,\gm) < 0$. By \eqref{eq:sech2_gold_silver}, the ratio of curvatures satisfies
+\[
+  \frac{d}{dq}\log\frac{\psi_{\sm}''(q)}{\psi_{\gm}''(q)} \;=\; \frac{\log\varphi}{2}\tanh\!\left(\frac{q+1}{2}\log\varphi\right) - \frac{\log\sqrt{2}}{2}\tanh\!\left(\frac{q-1}{2}\log\sqrt{2}\right) \;>\; 0
+\]
+for \emph{every} $q \ge 0$: for $q \in [0, 1]$, the second term is $\le 0$ while the first is $> 0$; for $q > 1$, $\log\varphi > \log\sqrt{2} > 0$, $\frac{q+1}{2}\log\varphi > \frac{q-1}{2}\log\sqrt{2} > 0$, and $\tanh$ is strictly increasing. Since $\psi_{\sm}''(0) < \psi_{\gm}''(0)$ (Module~M4) and $\psi_{\sm}''(q)/\psi_{\gm}''(q) \to \infty$ as $q \to \infty$, $F''(q)$ changes sign \emph{exactly once} on $(0, \infty)$, from negative to positive. Hence $F'$ is strictly unimodal (decreasing then increasing) with $F'(0) > 0$, $F'(1) < 0$, and $\lim_{q\to\infty} F'(q) = \log\frac{1+\sqrt{2}}{2} - \log\frac{1+\varphi}{\sqrt{5}} > 0$. By Rolle's theorem, $F(q) > 0$ on $(0, 1)$ (giving $E_q(\sm) < E_q(\gm)$ since $q - 1 < 0$), $F(q) < 0$ on $(1, q_*)$, and $F(q) > 0$ on $(q_*, \infty)$ for a \emph{unique} $q_* > 1$. Pure-$\QQ$ interval evaluation (Module~M4) certifies $F(12.569529) < 0 < F(12.569530)$, locking $q_* \in (12.569529, 12.569530)$.
+\end{proof}
+
+\begin{theorem}[Universal All-$q$ $\inf\limsup E_q$]\label{thm:allq_limsup}
+For every $q \in (0, \infty]$ and the Burg limit $q \to 0^+$,
+\[
+  \inf_{\alpha \not\asymp \varphi} \limsup_{m \to \infty} E_q^{(m)}(\alpha) \;=\; E_q^{\max}(\sm) \;\coloneqq\; E_q^{\max}(\sm, \sm, 0),
+\]
+given explicitly by \eqref{eq:Eq_max_closed} for $q \in (0,\infty) \setminus \{1\}$ (and Theorem~\ref{thm:closed_karamata}(4) at $q \to 0^+$, Proposition~\ref{thm:classical} at $q=1, \infty$), attained if and only if $\alpha \asymp \sm$, with strict spectral isolation $\inf_{\alpha\not\asymp\varphi,\sm}\limsup E_q(\alpha) > E_q^{\max}(\sm)$ for every $q \in (0^+,\infty]$.
+\end{theorem}
+
+\begin{proof}
+First, for $\alpha \asymp \sm$, Modules~M2 and~M5 certify $E_q^{\max}(\sm, \sm, 1) < E_q^{\max}(\sm, \sm, 0)$ for all $q \in (0^+, \infty]$ (Burg $0.07039 < 0.08123$; concavity on $(0, \frac{1}{20}]$; $32$ monotone steps on $[\frac{1}{20}, 20]$; and for $q \ge 20$, $E_q^{\max}(\sm, 1) \le \log\frac{2+\sqrt{2}}{2} < E_{20}^{\max}(\sm, 0) \le E_q^{\max}(\sm, 0)$). Hence $\limsup E_q(\sm) = E_q^{\max}(\sm, \sm, 0)$.
+
+For $\alpha \not\asymp \varphi, \sm$, we invoke Lemma~\ref{lem:cf_tails} to obtain infinitely many waves in the boxes: Class~3a ($a < \frac{1}{4}, b \in [0,1]$, both ripples $i=0, 1$ available since $q_{n+1} \ge 4$), Class~3b ($a < \frac{1}{3}, b > \frac{1}{4}$, $i=0$), and Class~2.1 (both $(2,1)$ box $a < \frac{7}{18}, b > \frac{1}{3}$ and $(1,2)$ box $a < \frac{3}{7}, b > \frac{4}{7}$ at $i=0$). Applying Karamata contraction in $a$ (Lemma~\ref{lem:karamata}(b)) at the discrete point $x_n = \lfloor x k_n \rfloor/k_n$ and then Lemma~\ref{lem:discretization} reduces every box to its boundary $a = a_{\max}$. We close $(0^+, \infty]$ in three exhaustive regimes:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \emph{Regime $q \in (0^+, \frac{1}{20}]$ (exact concavity closure, Module~M2):} Since $q \mapsto -\psi(q) = (1-q)E_q$ is concave on $[0, 1]$ with $-\psi(0) = 0$, for every $q \in (0, q_1]$ ($q_1 = \frac{1}{20}$) we have $-\psi_{\sm, x}(q) \le q E_{0^+}(\sm,\sm,0,x) \le q E_{0^+}^{\max}(\sm)$ while $-\psi_{\mathrm{box}}(q) \ge \frac{q}{q_1}(1-q_1) E_{q_1}(\mathrm{box}) = 19 q E_{1/20}(\mathrm{box})$. Module~M2 certifies in pure-$\QQ$ Mean-Value Form across all $b \in [b_{\min}, 1]$ at $(i=0, x=\frac{1}{3})$ that both $E_{0^+}(\mathrm{box}) > E_{0^+}^{\max}(\sm)$ and $19 E_{1/20}(\mathrm{box}) > E_{0^+}^{\max}(\sm)$ across all three boxes (strict margins $+0.04151$, $+0.02343$, $+0.00165$).
+  \item \emph{Regime $q \in [\frac{1}{20}, 14]$ (exact monotone steps, Module~M5):} For $q \ge 2$ on Class~3b ($i=0$) and Class~3a ($i=1$), for $q \ge 3$ on Class~2.1 $(2,1)$ ($i=0$), and for $q \ge 4$ on Class~2.1 $(1,2)$ ($i=0$), Lemma~\ref{lem:b_mono}(c) proves $b \mapsto E_q^{\max}(a_{\max}, b, i)$ is strictly increasing on $[b_{\min}, 1]$, collapsing each box to its single corner $(a_{\max}, b_{\min})$ with closed form \eqref{eq:Eq_max_closed}; below those thresholds, Mean-Value Form in $b$ certifies $E_q(a_{\max}, b, i, x)$. Module~M5 certifies $174$ exact monotone steps $E_{q_{k+1}}^{\max}(\sm) < \min(\text{3a}, \text{3b}, \text{2.1})(q_k)$ covering $[\frac{1}{20}, 14]$ continuously.
+  \item \emph{Regime $q \in [14, \infty]$ (analytic universal $U(q)$ cancellation, Module~M5):} By Theorem~\ref{thm:closed_karamata}(3) and Lemma~\ref{lem:b_mono}(c), for every $q \ge 14$ the universal term $U(q)$ cancels identically in $E_q^{\max}(a_{\max}, b_{\min}, i) - E_q^{\max}(\sm, \sm, 0) = R_i(a_{\max}, b_{\min}, q) - R_0(\sm, \sm, q)$. Since $(1-a)^q, a^q, r_1^q, r_2^q$ decrease in $q$ and $\frac{q}{q-1} \in (1, \frac{14}{13}]$, writing $D_{\mathrm{box}} \in \{\frac{126}{61}, \frac{27}{13}, \frac{9}{4}\}$ and $D_{\sm} = \frac{4+3\sqrt{2}}{4}$ yields
+  \begin{align*}
+    R_i(a_{\max}, b_{\min}, q) - R_0(\sm, \sm, q) &\;\ge\; \log\frac{D_{\mathrm{box}}}{D_{\sm}} + \log\bigl(1 - (1-\sm)^{14} - \sm^{14}\bigr) \\
+    &\qquad + \frac{14}{13}\log(1 - \eta_{\mathrm{box}, 14}) \;>\; 0
+  \end{align*}
+  for all $q \ge 14$ simultaneously, certified by Module~M5 with margins $+0.001553$ (Class~2.1), $+0.005245$ (Class~3b), and $+0.084877$ (Class~3a, $i=1$).
+\end{itemize}
+\end{proof}
+
+\begin{corollary}[Complete exact $10$-cell classical table, Burg exact values, and KL--variance--discrepancy bridge]\label{thm:classical}
+Specializing Theorems~\ref{thm:allq_liminf} and~\ref{thm:allq_limsup} to $q \in \{0^+, 1, 2, \infty\}$ together with the range and hyperbolic height bounds (Lean~4 \texttt{thm11}--\texttt{thm16}) yields Table~\ref{tab:master10}:
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+  \item All nine non-trivial $\alpha \not\asymp \varphi$ cells of Ridley~\cite{Ridley2026} (plus both Burg $E_{0^+}$ cells) are uniquely and isolatedly attained by $\sm$, while $\sup_{\alpha\not\asymp\varphi}\liminf\im(z) = 1$ is attained by every periodic $[0;\overline{d}]$ ($d \ge 2$).
+  \item \textup{(Repair of \cite[line~225]{Ridley2026}.)} On $a \in (0,\frac{1}{2}), b \in (0,1)$, $f(a,b) = \frac{(2+b)(1-a)}{1+ab}$ is strictly decreasing in $a$ and strictly increasing in $b$ (Lean~4 \texttt{thm13}).
+  \item \textup{(Universal rational bridge.)} For every $m \ge 1$ and every $\alpha \in \RR \setminus \QQ$,
+  \[
+    \frac{3 V}{2(D + 2)} \;\le\; E_1 \;\le\; E_2 = \log(1 + V) \;\le\; V
+  \]
+  (via $h(u) = 2(u+2)(u\log u - u + 1) - 3(u-1)^2 \ge 0$, $h'''(u) = 4(u-1)/u^2$, Lean~4 \texttt{thm10}, verified on $60$ exact configurations in Module~M8).
+\end{enumerate}
+\end{corollary}
+
+\begin{table}[ht]
+\centering
+\caption{Exact silver-mean $\alpha \not\asymp \varphi$ extremes and isolation bounds across $D, R, V, E_1, E_{0^+}$ (Burg), and $\im(z)$. All nine isolated cells plus both Burg cells are uniquely attained by $\sm = \sqrt{2}-1$; $\inf\limsup\im(z)$ off $\sm$ is sharpened to the exact Markov third level $\frac{\sqrt{221}}{10}$ (Theorem~\ref{thm:third_level}).}
+\label{tab:master10}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Measure & $\sup_{\alpha\not\asymp\varphi}\liminf$ (Exact at $\sm$) & Isolation off $\sm$ & $\alpha\asymp\varphi$ $[\liminf, \limsup]$ & $\inf_{\alpha\not\asymp\varphi}\limsup$ (Exact at $\sm$) & Isolation off $\sm$ \\
+\midrule
+$D$ ($e^{E_\infty}$) & $\frac{1+\sqrt{2}}{2} \approx 1.207107$ & $\le \frac{6}{5} = 1.2$ & $[1.170820,\; 1.894427]$ & $\frac{4+3\sqrt{2}}{4} \approx 2.060660$ & $\ge \frac{126}{61} \approx 2.065574$ \\
+$R$ & $\frac{\sqrt{2}}{4} \approx 0.353553$ & $\le \frac{21}{61} \approx 0.344262$ & $[0.447214,\; 1.170820]$ & $\frac{1+\sqrt{2}}{2} \approx 1.207107$ & $\ge \frac{77}{61} \approx 1.262295$ \\
+$V$ ($e^{E_2}-1$) & $\frac{3\sqrt{2}-4}{8} \approx 0.030330$ & $\le \frac{108}{3721} \approx 0.029024$ & $[0.047214,\; 0.109017]$ & $\frac{27\sqrt{2}-28}{64} \approx 0.159121$ & $\ge \frac{15{,}681}{93{,}025} \approx 0.168568$ \\
+$E_1$ (Shannon) & $\log(1{+}\sqrt{2}) - \frac{5}{4}\log 2 \approx 0.014940$ & $\le 0.014832$ & $[0.024701,\; 0.053554]$ & $E_1^{\max}(\sm) \approx 0.077857$ & $\ge 0.083367$ \\
+$E_{0^+}$ (Burg) & $\log(4{-}2\sqrt{2}) - \frac{\sqrt{2}-1}{2}\log 2 \approx 0.014792$ & $\le 0.013490$ & $[0.026102,\; 0.054949]$ & $E_{0^+}^{\max}(\sm) \approx 0.081231$ & $\ge 0.087344$ \\
+$\im(z)$ & $= 1$ \textit{(all periodic $[0;\overline{d}]$, non-isolated)} & --- & $[1,\; \frac{\sqrt{5}}{2}\approx 1.118034]$ & $\sqrt{2} \approx 1.414214$ & $\mathbf{\ge \frac{\sqrt{221}}{10} \approx 1.486607}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Third-Level Spectral Hierarchy, Markov Universality Breaking, and All-Metallic-Mean Family}\label{sec:third_level}
+
+Because $\limsup \im(z) = \frac{1}{2}L(\alpha)$ (Section~\ref{sec:intro}), Markov's classical theorem~\cite{Markov1879,CusickFlahive1989} implies that the first three discrete levels of $\limsup \im(z)$ are $\frac{\sqrt{5}}{2}$ (at $\varphi = [0;\overline{1}]$), $\sqrt{2}$ (at $\sm = [0;\overline{2}]$), and $\frac{\sqrt{221}}{10} \approx 1.486607$ (at $[0;\overline{2,2,1,1}]$). A natural question is whether $[0;\overline{2,2,1,1}]$ remains the universal third-level extremizer across all Three-Gap dispersion measures. We prove that while this holds for $\limsup\im(z)$, \textbf{Markov universality breaks in two distinct ways for $\liminf$}.
+
+\begin{theorem}[Exact Markov third level and two-mode universality breaking]\label{thm:third_level}
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textup{(Exact third level of $\limsup \im(z)$.)} By \eqref{eq:imz_lagrange} and Markov's spectrum theorem~\cite{Markov1879,CusickFlahive1989},
+  \[
+    \inf_{\alpha \not\asymp \varphi, \sm} \limsup \im(z) \;=\; \frac{\sqrt{221}}{10} \;\approx\; 1.486607,
+  \]
+  uniquely attained by the Markov equivalence class $\alpha \asymp [0;\overline{2,2,1,1}]$ (sharpening the v1 bound $\frac{61}{42} \approx 1.452381$, Lean~4 \texttt{thm20}).
+  \item \textup{(Bronze-mean breaking on $\liminf D$.)} For every $\alpha$ in Class~2.1 (including $[0;\overline{2,2,1,1}]$ and every word on $\{1,2\}$), $\liminf D(\alpha) \le \frac{70}{61} \approx 1.147541$ (Lean~4 \texttt{thm11}), whereas the bronze mean $\sigma_3 = [0;\overline{3}] = \frac{\sqrt{13}-3}{2}$ in Class~3 achieves
+  \[
+    \liminf D(\sigma_3) \;=\; \frac{1 + \sigma_3}{1 + \sigma_3^2} \;=\; \frac{13 + 5\sqrt{13}}{26} \;\approx\; 1.193375 \;>\; \frac{70}{61}
+  \]
+  (Lean~4 \texttt{thm20}). Thus the third-level maximizer of $\liminf D$ leaves Class~2.1 entirely.
+  \item \textup{(Homoclinic $\QQ(\sqrt{2})$ laws and breaking on $\liminf V, E_1, E_{0^+}$.)} Consider the family of periodic irrationals $\alpha^{(k)} \coloneqq [0; \overline{2^k, 1, 1}]$ converging to the bi-infinite homoclinic orbit $\dots, 2, 2, 1, 1, 2, 2, \dots$. Its two limiting minimal-dispersion junction states are $S_3 = (\sm, 1-\sm)$ and $S_0 = \bigl(\frac{4+\sqrt{2}}{14}, \sm\bigr)$, satisfying the exact $\QQ(\sqrt{2})$ laws (Lean~4 \texttt{thm17}, zero axioms):
+  \[
+    1 + \sm(1-\sm) = 3\sm, \qquad
+    R_{\mathrm{last}}(S_3) = \frac{1}{3}, \qquad
+    D_{\mathrm{last}}(S_3) = \frac{2+\sqrt{2}}{3} \approx 1.138071,
+  \]
+  \[
+    V_{\mathrm{last}}(S_3) \;=\; V_{\mathrm{last}}(S_0) \;=\; \frac{3\sqrt{2}-4}{9} \;=\; \frac{8}{9}\,V_{\mathrm{lo}}(\sm) \;\approx\; 0.0269601,
+  \]
+  and $E_1(S_3) = \log(1+\sqrt{2}) + \frac{1}{3}\log 2 - \log 3 \approx 0.0138104$, while entropy breaks the $S_3 / S_0$ symmetry: $E_1(S_0) \in (0.0132873, 0.0132874) < E_1(S_3)$ and $E_{0^+}(S_0) \in (0.0131562, 0.0131563) < E_{0^+}(S_3)$. Moreover, all three homoclinic lower limits strictly exceed those of the Markov third-level number $[0;\overline{2,2,1,1}]$ (Module~M6):
+  \begin{align*}
+    \lim_{k\to\infty} \liminf V(\alpha^{(k)}) &= \frac{3\sqrt{2}-4}{9} \approx 0.0269601 \;>\; 0.026826 \approx \liminf V([0;\overline{2,2,1,1}]), \\
+    \lim_{k\to\infty} \liminf E_1(\alpha^{(k)}) &\approx 0.0132874 \;>\; 0.0131398 \approx \liminf E_1([0;\overline{2,2,1,1}]), \\
+    \lim_{k\to\infty} \liminf E_{0^+}(\alpha^{(k)}) &\approx 0.0131562 \;>\; 0.0129303 \approx \liminf E_{0^+}([0;\overline{2,2,1,1}]).
+  \end{align*}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Directly from \eqref{eq:imz_lagrange}, $\limsup \im(z) = \frac{1}{2}L(\alpha)$, and the third Markov value $L([0;\overline{2,2,1,1}]) = \frac{\sqrt{221}}{5}$.
+(2) On Class~2.1, $(q_n, q_{n+1}) = (1,2)$ gives $D(q_n-1, 0) = \frac{1+\alpha_n}{1+\alpha_n\beta_n} \le \frac{70}{61}$ (Lean~4 \texttt{thm11}); for $\sigma_3 = \frac{\sqrt{13}-3}{2}$, $1+\sigma_3^2 = \frac{13-3\sqrt{13}}{2}$ gives $\frac{1+\sigma_3}{1+\sigma_3^2} = \frac{13+5\sqrt{13}}{26}$, and $(70\cdot 26 - 13\cdot 61)^2 < (5\cdot 61)^2\cdot 13$ (Lean~4 \texttt{thm20}) certifies $\frac{70}{61} < \frac{13+5\sqrt{13}}{26}$.
+(3) Along $\alpha^{(k)} = [0;\overline{2^k, 1, 1}]$ as $k \to \infty$, the limiting states across the $1,1$ defect are $S_0 = ([0;2,1,1,\overline{2}], \sm) = (\frac{4+\sqrt{2}}{14}, \sm)$, $S_1 = (1-\sm, \sm)$, $S_2 = (\frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}})$, $S_3 = (\sm, 1-\sm)$, and $S_4 = (\sm, \frac{4+\sqrt{2}}{14})$ (followed by $S_j \to (\sm, \sm)$). Direct $\ZZ[\sqrt{2}]$ arithmetic (Lean~4 \texttt{thm17}) confirms $1 + \sm(1-\sm) = 3\sm$, $R_{\mathrm{last}}(S_3) = \frac{1}{3}$, $D_{\mathrm{last}}(S_3) = \frac{2+\sqrt{2}}{3}$, and $V_{\mathrm{last}}(S_3) = V_{\mathrm{last}}(S_0) = \frac{3\sqrt{2}-4}{9}$, while all other junction states have strictly larger $V, E_1, E_{0^+}$. For $[0;\overline{2,2,1,1}]$, the exact quadratic roots of its four shifts are $a_0 = \frac{\sqrt{221}-9}{14}, a_1 = \frac{\sqrt{221}-11}{10}, a_2 = \frac{\sqrt{221}-9}{10}, a_3 = \frac{\sqrt{221}-5}{14}$, and pure-$\QQ$ Module~M6 certifies $\liminf E_1([0;\overline{2,2,1,1}]) < E_1(S_0)$ and $\liminf E_{0^+}([0;\overline{2,2,1,1}]) < E_{0^+}(S_0)$.
+\end{proof}
+
+\begin{theorem}[All-metallic-mean family $\sigma_m = {[0;\overline{m}]}$ and Golden--$\sigma_4$ coincidence]\label{thm:metallic}
+For every integer $m \ge 1$, let $\sigma_m \coloneqq \frac{\sqrt{m^2+4}-m}{2} = [0;\overline{m}]$ (satisfying $\sigma_m^2 + m\sigma_m = 1$). Then:
+\begin{align*}
+  \liminf D(\sigma_m) &= \frac{1 + \sigma_m}{1 + \sigma_m^2} = 1 + \frac{1}{m} - \frac{2}{m^2} + O(m^{-3}), \\
+  \liminf R(\sigma_m) &= \frac{\sigma_m}{1 + \sigma_m^2} = \frac{1}{m} + O(m^{-3}), \\
+  \liminf V(\sigma_m) &= \frac{\sigma_m^3(1-\sigma_m)}{(1+\sigma_m^2)^2} = \frac{1}{m^3} + O(m^{-4}), \\
+  \limsup \im(z)(\sigma_m) &= \frac{\sqrt{m^2+4}}{2} = \frac{m}{2} + \frac{1}{m} + O(m^{-3}).
+\end{align*}
+Moreover, the rational involution $(1+t)(1+s) = 2 \implies \frac{1+t}{1+t^2} = \frac{1+s}{1+s^2}$ (Lean~4 \texttt{thm19}) pairs $\gm = \frac{\sqrt{5}-1}{2}$ with $\sigma_4 = \sqrt{5}-2$ via $(1+\gm)(1+\sigma_4) = \varphi(\sqrt{5}-1) = 2$, forcing the exact coincidence (Lean~4 \texttt{thm18}, zero axioms)
+\[
+  \liminf D(\sigma_4) \;=\; \liminf D(\varphi) \;=\; \frac{5 + 3\sqrt{5}}{10} \;\approx\; 1.17082039.
+\]
+\end{theorem}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_three_gap_allq_renyi_v2.png}
+\caption{(a) Continuous all-$q$ $\liminf E_q$ spectrum ($q \in [0.2, 60]$): silver mean $\sm$ dominates every $\alpha \not\asymp \varphi$ across all $q \in (0^+, \infty]$ and overtakes the golden mean $\varphi$ at the unique critical exponent $q_* \approx 12.5695$, becoming the global maximizer over all irrationals for $q > q_*$. (b) Continuous all-$q$ $\limsup E_q$ spectrum: closed-form $E_q^{\max}(\sm, 0)$ lies strictly above ripple $i=1$ and strictly below all three non-silver lower barriers across $(0^+, \infty]$, with exact $U(q)$-cancellation tail for $q \ge 14$. (c) Third-level Markov universality breaking ($\sigma_3$ beating Class~2.1 on $\liminf D$; homoclinic $[0;\overline{2^\infty,1,1}]$ achieving $\frac{8}{9}V_{\mathrm{lo}}(\sm)$ and beating $[0;\overline{2,2,1,1}]$ on $\liminf V$) and the exact $\sigma_4 = \varphi$ coincidence on $\liminf D$.}
+\label{fig:allq_main}
+\end{figure}
+
+\section{Formal Lean~4.36.0 and Pure-\texorpdfstring{$\ZZ/\QQ$}{Z/Q} Python Verification}\label{sec:verify}
+
+\subsection{Modular standalone Lean~4.36.0 formalization (Direct vs.\ Engine scope)}
+
+The standalone package \texttt{lean/ThreeGap.lean} ($4$ modules, $20$ public theorems, \textbf{zero external imports}, zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool}, zero warnings under \texttt{lake build} with \texttt{-DwarningAsError=true}) is audited via \texttt{lean/\allowbreak AuditAxioms.lean} (saved in \texttt{data/\allowbreak lean\_axioms\_audit.txt}): $5$ strictly zero-axiom kernel certificates (\texttt{thm09, thm15, thm17, thm18, thm20}), $14$ theorems on \texttt{[propext, Quot.sound]}, and $1$ theorem (\texttt{thm06}) on \texttt{[propext, Classical.choice, Quot.sound]}. Following strict scope transparency, Table~\ref{tab:lean_audit} explicitly distinguishes \textbf{Direct} theorems (concrete continued-fraction convergents, wave conservation, direct variance derivation, and CF tail inequalities) from \textbf{Engine} theorems (cleared-denominator algebraic, majorization, polynomial, and $\ZZ[\sqrt{d}]$ cores powering the paper's analytic proofs).
+
+\begin{table}[ht]
+\centering
+\caption{Complete Lean~4.36.0 axiom and scope audit ($20/20$ public theorems, \texttt{0 sorryAx}, \texttt{0 Lean.ofReduceBool}, \texttt{0} warnings).}
+\label{tab:lean_audit}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{rlllc}
+\toprule
+\# & Module & Theorem Identifier & Scope & Axioms \\
+\midrule
+1 & \texttt{ContinuedFractions} & \texttt{thm01\_cassini\_step\_and\_concrete\_convergents} & Direct (CF recurrence) & \texttt{[propext, Quot.sound]} \\
+2 & \texttt{ContinuedFractions} & \texttt{thm02\_three\_gap\_wave\_conservation} & Direct (gap count \& sum) & \texttt{[propext, Quot.sound]} \\
+3 & \texttt{ContinuedFractions} & \texttt{thm03\_direct\_variance\_quadratic\_derivation} & Direct ($\sum w_r X_r^2 - 1$) & \texttt{[propext, Quot.sound]} \\
+4 & \texttt{ContinuedFractions} & \texttt{thm04\_cf\_class21\_refined\_tail\_bounds} & Direct (6 Class 2.1 bounds) & \texttt{[propext, Quot.sound]} \\
+5 & \texttt{KaramataRenyi} & \texttt{thm05\_karamata\_spread\_last\_in\_a} & Engine (spread in $a$) & \texttt{[propext, Quot.sound]} \\
+6 & \texttt{KaramataRenyi} & \texttt{thm06\_karamata\_contraction\_ripples\_i0\_i1} & Engine (contraction $i=0,1$) & \texttt{[propext, Choice, Quot.sound]} \\
+7 & \texttt{KaramataRenyi} & \texttt{thm07\_estart\_b\_monotonicity\_kernel} & Engine ($\partial_b E_{\mathrm{start}} > 0$) & \texttt{[propext, Quot.sound]} \\
+8 & \texttt{KaramataRenyi} & \texttt{thm08\_fractional\_linear\_b\_monotonicity\_thresholds} & Engine ($R_0, R_1$ thresholds) & \texttt{[propext, Quot.sound]} \\
+9 & \texttt{KaramataRenyi} & \texttt{thm09\_sech2\_golden\_silver\_ratio\_identities} & Engine ($\ZZ[\sqrt{5}], \ZZ[\sqrt{2}]$) & \textbf{none (0 axioms)} \\
+10 & \texttt{KaramataRenyi} & \texttt{thm10\_entropy\_collapses\_and\_kl\_cubic\_kernel} & Engine ($\partial E$, KL cubic) & \texttt{[propext, Quot.sound]} \\
+11 & \texttt{SilverMeanExact} & \texttt{thm11\_discrepancy\_liminf\_universal\_and\_isolation} & Engine ($\liminf D$ bounds) & \texttt{[propext, Quot.sound]} \\
+12 & \texttt{SilverMeanExact} & \texttt{thm12\_discrepancy\_limsup\_all\_three\_classes} & Engine ($\limsup D$ boxes) & \texttt{[propext, Quot.sound]} \\
+13 & \texttt{SilverMeanExact} & \texttt{thm13\_range\_bounds\_and\_line225\_repair} & Engine ($R$ \& line-225 fix) & \texttt{[propext, Quot.sound]} \\
+14 & \texttt{SilverMeanExact} & \texttt{thm14\_variance\_liminf\_square\_and\_class21} & Engine ($\liminf V$ bounds) & \texttt{[propext, Quot.sound]} \\
+15 & \texttt{SilverMeanExact} & \texttt{thm15\_silver\_mean\_Qsqrt2\_and\_entropy\_coeffs} & Engine ($\ZZ[\sqrt{2}]$ exact) & \textbf{none (0 axioms)} \\
+16 & \texttt{SilverMeanExact} & \texttt{thm16\_variance\_limsup\_shifted\_box\_certificates} & Engine ($V$ box polys) & \texttt{[propext, Quot.sound]} \\
+17 & \texttt{MetallicSpectrum} & \texttt{thm17\_homoclinic\_Qsqrt2\_exact\_laws} & Engine ($V_{\mathrm{hom}}=\frac{8}{9}V_{\mathrm{lo}}(\sm)$) & \textbf{none (0 axioms)} \\
+18 & \texttt{MetallicSpectrum} & \texttt{thm18\_golden\_fourth\_metallic\_coincidence} & Engine ($D_{\mathrm{lo}}(\sigma_4)=D_{\mathrm{lo}}(\varphi)$) & \textbf{none (0 axioms)} \\
+19 & \texttt{MetallicSpectrum} & \texttt{thm19\_all\_metallic\_and\_involution\_symmetry} & Engine (involution law) & \texttt{[propext, Quot.sound]} \\
+20 & \texttt{MetallicSpectrum} & \texttt{thm20\_master\_isolation\_and\_third\_level\_hierarchy} & Engine (master hierarchy) & \textbf{none (0 axioms)} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{AST-audited pure-\texorpdfstring{$\ZZ/\QQ$}{Z/Q} interval Python suite and adversarial tests}
+
+The standalone verifier \texttt{scripts/verify\_three\_gap\_renyi\_v2.py} executes strictly in exact arbitrary-precision \texttt{int} and \texttt{fractions.Fraction} interval arithmetic ($80$-bit outward-rounded enclosures for $\sqrt{\cdot}$, $\log$, $\exp$, and rational powers $x^q$), passing self-AST hygiene with \texttt{AST\_AUDIT = (0 floats, 0 banned imports, 0 banned calls, 0 true-division / operators)} across $12{,}134$ AST nodes and certifying $2{,}934$ exact assertions across eight modules, with canonical report digest
+{\scriptsize\[
+  \texttt{CANONICAL\_SHA256} = \texttt{3a22abcc52eefe9dc0835fdc5d1fa60702cf4448bc634301f861421b758c87dc}
+\]}
+recorded in \texttt{data/verification\_report.json}:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item \textbf{M1:} $1{,}323$ rational grid points across the three $V(a,b,0,\frac{2}{5})$ boxes plus $18$ line-225 monotonicity repair checks.
+  \item \textbf{M2:} Exact Burg ($q \to 0^+$) certificates closing $(0, 1]$ analytically for $\sup\liminf E_q$ via Lemma~\ref{lem:sech2}, plus Mean-Value Form concavity closure on $(0, \frac{1}{20}]$ for $\inf\limsup E_q$ across all three boxes.
+  \item \textbf{M3:} Continuous pure-$\QQ$ monotone partition of $[1, 151]$ for $\sup\liminf E_q$ (unified Class~2.1 on $[1, 20]$ + tail $[20,\infty]$; Class~3 on $[1, 16]$, $6$-interval $a$-split on $[16, 151]$, and analytic tail $[151,\infty]$).
+  \item \textbf{M4:} Exact rational bracket $q_* \in (12.569529, 12.569530)$ and curvature sign check $F''(0) < 0$.
+  \item \textbf{M5:} Continuous pure-$\QQ$ certification of $\inf\limsup E_q$ on $[\frac{1}{20}, 14]$ ($174$ monotone steps), silver-mean ripple dominance $i=1 < i=0$ across $(0^+,\infty]$, and universal $U(q)$-cancellation tail on $[14, \infty]$.
+  \item \textbf{M6:} Homoclinic $\QQ(\sqrt{2})$ laws, symmetry breaking $S_0 < S_3$ in $E_1$ and $E_{0^+}$, Markov $[0;\overline{2,2,1,1}]$ strict separation, all $10$ metallic means $m = 1 \dots 10$, and the $\sigma_4 = \varphi$ coincidence.
+  \item \textbf{M7:} Direct integer-sorted Three-Gap enumeration across $32$ concrete finite-orbit wave states of convergents to $\varphi, \sm, \sigma_3, [0;\overline{2,2,1,1}]$, confirming $0$-error identity with the closed-form wave formulas for $D, R, V$.
+  \item \textbf{M8:} $60$ exact rational verifications of the universal bridge $\frac{3V}{2(D+2)} \le E_1 \le \log(1+V) \le V$.
+\end{itemize}
+Six adversarial \texttt{pytest} suites (\texttt{tests/test\_three\_gap\_renyi\_v2.py}) independently cross-check the AST audit, closed-form vs.\ direct peak optimality, phase-transition ordering, homoclinic/metallic identities, Karamata contraction spot checks, and end-to-end report/axiom consistency (\texttt{6 passed}).
+
+\subsection{Scope transparency and open problems}
+
+Two natural questions remain open beyond the theorems proved here:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item \textbf{Exact third-level extremizers for $D, R, V, E_q$:} Theorem~\ref{thm:third_level} settles the exact third level for $\limsup \im(z)$ ($\frac{\sqrt{221}}{10}$ at $[0;\overline{2,2,1,1}]$) and proves that Markov universality breaks on $\liminf D$ (bronze $\sigma_3$ beats all of Class~2.1) and on $\liminf V, E_1, E_{0^+}$ (the homoclinic limit $[0;\overline{2^\infty,1,1}]$ beats $[0;\overline{2,2,1,1}]$). Determining the exact global third-level values $\sup_{\alpha\not\asymp\varphi,\sm}\liminf E_q(\alpha)$ and $\inf_{\alpha\not\asymp\varphi,\sm}\limsup E_q(\alpha)$ (and whether they are isolated or accumulation points of the Three-Gap spectrum) remains open.
+  \item \textbf{Negative R\'enyi orders $q < 0$:} For $q < 0$, $E_q(p)$ probes the \emph{minimum} normalized gap $\min_r X_r$ ($E_{-\infty}(p) = -\log\min_r X_r$), which vanishes at the ripple boundary $i = q_{n+1}-1, j \to 0^+$ when $q_{n+1}$ is unbounded; characterizing the bounded-type R\'enyi-$q$ spectrum for $q < 0$ is an inviting direction for future work.
+\end{enumerate}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

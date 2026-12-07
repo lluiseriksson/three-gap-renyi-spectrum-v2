@@ -1,0 +1,22 @@
+import ThreeGap
+
+#print axioms ThreeGap.thm01_cassini_step_and_concrete_convergents
+#print axioms ThreeGap.thm02_three_gap_wave_conservation
+#print axioms ThreeGap.thm03_direct_variance_quadratic_derivation
+#print axioms ThreeGap.thm04_cf_class21_refined_tail_bounds
+#print axioms ThreeGap.thm05_karamata_spread_last_in_a
+#print axioms ThreeGap.thm06_karamata_contraction_ripples_i0_i1
+#print axioms ThreeGap.thm07_estart_b_monotonicity_kernel
+#print axioms ThreeGap.thm08_fractional_linear_b_monotonicity_thresholds
+#print axioms ThreeGap.thm09_sech2_golden_silver_ratio_identities
+#print axioms ThreeGap.thm10_entropy_collapses_and_kl_cubic_kernel
+#print axioms ThreeGap.thm11_discrepancy_liminf_universal_and_isolation
+#print axioms ThreeGap.thm12_discrepancy_limsup_all_three_classes
+#print axioms ThreeGap.thm13_range_bounds_and_line225_repair
+#print axioms ThreeGap.thm14_variance_liminf_square_and_class21
+#print axioms ThreeGap.thm15_silver_mean_Qsqrt2_and_entropy_coeffs
+#print axioms ThreeGap.thm16_variance_limsup_shifted_box_certificates
+#print axioms ThreeGap.thm17_homoclinic_Qsqrt2_exact_laws
+#print axioms ThreeGap.thm18_golden_fourth_metallic_coincidence
+#print axioms ThreeGap.thm19_all_metallic_and_involution_symmetry
+#print axioms ThreeGap.thm20_master_isolation_and_third_level_hierarchy

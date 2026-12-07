@@ -1,0 +1,7 @@
+name = "three-gap-renyi-spectrum-v2"
+version = "0.1.0"
+defaultTargets = ["ThreeGap"]
+
+[[lean_lib]]
+name = "ThreeGap"
+moreLeanArgs = ["-DwarningAsError=true"]

@@ -1,0 +1,20 @@
+'ThreeGap.thm01_cassini_step_and_concrete_convergents' depends on axioms: [propext, Quot.sound]
+'ThreeGap.thm02_three_gap_wave_conservation' depends on axioms: [propext, Quot.sound]
+'ThreeGap.thm03_direct_variance_quadratic_derivation' depends on axioms: [propext, Quot.sound]
+'ThreeGap.thm04_cf_class21_refined_tail_bounds' depends on axioms: [propext, Quot.sound]
+'ThreeGap.thm05_karamata_spread_last_in_a' depends on axioms: [propext, Quot.sound]
+'ThreeGap.thm06_karamata_contraction_ripples_i0_i1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeGap.thm07_estart_b_monotonicity_kernel' depends on axioms: [propext, Quot.sound]
+'ThreeGap.thm08_fractional_linear_b_monotonicity_thresholds' depends on axioms: [propext, Quot.sound]
+'ThreeGap.thm09_sech2_golden_silver_ratio_identities' does not depend on any axioms
+'ThreeGap.thm10_entropy_collapses_and_kl_cubic_kernel' depends on axioms: [propext, Quot.sound]
+'ThreeGap.thm11_discrepancy_liminf_universal_and_isolation' depends on axioms: [propext, Quot.sound]
+'ThreeGap.thm12_discrepancy_limsup_all_three_classes' depends on axioms: [propext, Quot.sound]
+'ThreeGap.thm13_range_bounds_and_line225_repair' depends on axioms: [propext, Quot.sound]
+'ThreeGap.thm14_variance_liminf_square_and_class21' depends on axioms: [propext, Quot.sound]
+'ThreeGap.thm15_silver_mean_Qsqrt2_and_entropy_coeffs' does not depend on any axioms
+'ThreeGap.thm16_variance_limsup_shifted_box_certificates' depends on axioms: [propext, Quot.sound]
+'ThreeGap.thm17_homoclinic_Qsqrt2_exact_laws' does not depend on any axioms
+'ThreeGap.thm18_golden_fourth_metallic_coincidence' does not depend on any axioms
+'ThreeGap.thm19_all_metallic_and_involution_symmetry' depends on axioms: [propext, Quot.sound]
+'ThreeGap.thm20_master_isolation_and_third_level_hierarchy' does not depend on any axioms

@@ -1,0 +1,72 @@
+{
+  "ast_audit": {
+    "bad_calls": 0,
+    "bad_imports": 0,
+    "floats": 0,
+    "nodes": 12134,
+    "true_divs": 0
+  },
+  "canonical_sha256": "3a22abcc52eefe9dc0835fdc5d1fa60702cf4448bc634301f861421b758c87dc",
+  "modules": {
+    "M1_classical_grid": {
+      "line225_checks": 18,
+      "v_box_grid_points": 1323
+    },
+    "M2_burg_and_low_q": {
+      "C21B_01_upper": "[0.0134893, 0.0134894]",
+      "C3_01_upper": "[0.0103451, 0.0103452]",
+      "E0_21A_lo": "[0.0126918, 0.0126919]",
+      "E0_s1_lo": "[0.0261018, 0.0261019]",
+      "E0_s2_hi": "[0.0812310, 0.0812311]",
+      "E0_s2_i1_hi": "[0.0703873, 0.0703874]",
+      "E0_s2_lo": "[0.0147917, 0.0147918]",
+      "concavity_0_to_1_20_margins": {
+        "21": "[0.0016508, 0.0016509]",
+        "3a": "[0.0415102, 0.0415103]",
+        "3b": "[0.0234300, 0.0234301]"
+      },
+      "x0_s2_star": "[0.2234814, 0.2234815]"
+    },
+    "M3_all_q_liminf": {
+      "intervals_21_1_to_20": 74,
+      "intervals_C3_16_to_151": 32,
+      "intervals_C3_1_to_16": 13,
+      "tail_151_margin": "[0.0000290, 0.0000291]",
+      "tail_21_20_margin": "[0.0141962, 0.0141963]"
+    },
+    "M4_phase_transition_qstar": {
+      "E_s1_at_hi": "[0.1298687, 0.1298688]",
+      "E_s1_at_lo": "[0.1298687, 0.1298688]",
+      "E_s2_at_hi": "[0.1298687, 0.1298688]",
+      "E_s2_at_lo": "[0.1298687, 0.1298688]",
+      "q_star_bracket": "(12.569529, 12.569530)"
+    },
+    "M5_all_q_limsup": {
+      "monotone_steps_1_20_to_14": 174,
+      "s2_i1_vs_i0_intervals": 32,
+      "tail_14_margins": {
+        "21": "[0.0015534, 0.0015535]",
+        "3a_i1": "[0.0848768, 0.0848769]",
+        "3b": "[0.0052448, 0.0052449]"
+      }
+    },
+    "M6_third_level_and_metallic": {
+      "homoclinic_E0_S0": "[0.0131562, 0.0131563]",
+      "homoclinic_E1_S0": "[0.0132873, 0.0132874]",
+      "homoclinic_E1_S3": "[0.0138103, 0.0138104]",
+      "markov_2211_E0_min": "[0.0129303, 0.0129304]",
+      "markov_2211_E1_min": "[0.0131398, 0.0131399]",
+      "markov_2211_Im_hi": "[1.4866068, 1.4866069]",
+      "metallic_count": 10
+    },
+    "M7_direct_orbit_enumeration": {
+      "concrete_wave_states_exact_match": 32
+    },
+    "M8_kl_variance_bridge": {
+      "exact_bridge_checks": 60
+    },
+    "total_assertions": 2934
+  },
+  "paper_id": "ARR-2026-4X7V0HX1P584ERK0",
+  "version": "v2"
+}

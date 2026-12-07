@@ -1,0 +1,32 @@
+name: Verify Three-Gap All-q Renyi Spectrum v2
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pytest
+        run: python -m pip install --upgrade pytest
+      - name: Run pure-Z/Q zero-float verifier
+        run: python scripts/verify_three_gap_renyi_v2.py
+      - name: Run adversarial pytest suite
+        run: python -m pytest -v tests/test_three_gap_renyi_v2.py
+      - name: Install Lean 4.36.0 via elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Build Lean 4.36.0 theorems and audit axioms
+        working-directory: lean
+        run: |
+          lake build
+          lake env lean AuditAxioms.lean | tee ../data/ci_lean_axioms_audit.txt
+          ! grep -E "sorryAx|Lean\.ofReduceBool" ../data/ci_lean_axioms_audit.txt
